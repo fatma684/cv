@@ -1,0 +1,26 @@
+# Dependencies & build outputs
+node_modules/
+frontend/.next/
+frontend/out/
+backend/dist/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Prisma generated & temp
+backend/prisma/*.db
+coverage/
+*.tsbuildinfo
+frontend/next-env.d.ts

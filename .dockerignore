@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+README.md
+node_modules
+**/node_modules
+frontend/.next
+backend/dist
+coverage
+*.log

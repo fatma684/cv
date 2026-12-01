@@ -1,0 +1,55 @@
+{
+  "appName": "CareerPilot AI",
+  "tagline": "إعداد وتصحيح وإدارة السير الذاتية وملفات الترشح بالخارج",
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "cvs": "السير الذاتية",
+    "coverLetters": "رسائل التحفيز",
+    "applications": "الملفات والقوائم",
+    "assistant": "المساعد الذكي",
+    "profile": "الملف الشخصي",
+    "admin": "الإدارة",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب"
+  },
+  "dashboard": {
+    "welcome": "مرحباً",
+    "subtitle": "أدر ترشحاتك الدولية بدقة واحترافية",
+    "totalCvs": "السير الذاتية",
+    "totalLetters": "رسائل التحفيز",
+    "activeFolders": "الملفات النشطة",
+    "avgScore": "متوسط تقييم ATS",
+    "folderProgress": "تقدم ملفات الترشح",
+    "quickActions": "إجراءات سريعة",
+    "newCv": "سيرة ذاتية جديدة",
+    "newLetter": "رسالة تحفيز جديدة",
+    "newFolder": "ملف جديد",
+    "openAssistant": "فتح المساعد الذكي",
+    "noFolders": "لا توجد ملفات ترشح حالياً.",
+    "recentAnalyses": "أحدث تحليلات الذكاء الاصطناعي"
+  },
+  "auth": {
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "firstName": "الاسم الأول",
+    "lastName": "اللقب",
+    "signIn": "دخول",
+    "signUp": "تسجيل",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "resetPassword": "إعادة تعيين كلمة المرور",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "لديك حساب بالفعل؟"
+  },
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "exportPdf": "تصدير PDF",
+    "loading": "جاري التحميل...",
+    "search": "بحث...",
+    "confirmApply": "تأكيد وتطبيق",
+    "reject": "رفض"
+  }
+}

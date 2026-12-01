@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Career Assistant PostgreSQL (Docker)",
+      "Group": "Servers",
+      "Host": "database",
+      "Port": 5432,
+      "MaintenanceDB": "career_assistant",
+      "Username": "career_user",
+      "SSLMode": "prefer"
+    }
+  }
+}

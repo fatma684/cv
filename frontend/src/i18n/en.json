@@ -1,0 +1,55 @@
+{
+  "appName": "CareerPilot AI",
+  "tagline": "Prepare, refine, and manage CVs and international applications",
+  "nav": {
+    "dashboard": "Dashboard",
+    "cvs": "My CVs",
+    "coverLetters": "Cover Letters",
+    "applications": "Folders & Checklists",
+    "assistant": "AI Assistant",
+    "profile": "Profile & Settings",
+    "admin": "Admin",
+    "logout": "Sign out",
+    "login": "Sign in",
+    "register": "Create account"
+  },
+  "dashboard": {
+    "welcome": "Welcome",
+    "subtitle": "Manage your international applications with confidence",
+    "totalCvs": "Created CVs",
+    "totalLetters": "Cover Letters",
+    "activeFolders": "Active Folders",
+    "avgScore": "Avg ATS Score",
+    "folderProgress": "Application Progress",
+    "quickActions": "Quick Actions",
+    "newCv": "New CV",
+    "newLetter": "New Cover Letter",
+    "newFolder": "New Folder",
+    "openAssistant": "Open AI Assistant",
+    "noFolders": "No application folders yet.",
+    "recentAnalyses": "Recent AI Analyses"
+  },
+  "auth": {
+    "email": "Email address",
+    "password": "Password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "forgotPassword": "Forgot password?",
+    "resetPassword": "Reset password",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "exportPdf": "Export PDF",
+    "loading": "Loading...",
+    "search": "Search...",
+    "confirmApply": "Confirm & Apply",
+    "reject": "Reject"
+  }
+}

@@ -1,0 +1,340 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// Enums
+// =============================================================================
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum FolderStatus {
+  DRAFT
+  IN_PROGRESS
+  READY
+  SUBMITTED
+  ARCHIVED
+}
+
+enum ChecklistItemStatus {
+  PENDING
+  IN_PROGRESS
+  UPLOADED
+  VERIFIED
+  REJECTED
+}
+
+enum AITargetType {
+  CV
+  COVER_LETTER
+  APPLICATION_FOLDER
+}
+
+enum AIActionType {
+  GRAMMAR_FIX
+  STRUCTURE_ANALYSIS
+  ATS_OPTIMIZATION
+  TRANSLATION
+  EXPERIENCE_ENHANCE
+  LETTER_GENERATE
+  FOLDER_AUDIT
+}
+
+enum AIAnalysisStatus {
+  PENDING_CONFIRMATION
+  APPLIED
+  REJECTED
+  EXPIRED
+}
+
+enum SubscriptionPlan {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+}
+
+// =============================================================================
+// Core Models (14 required entities)
+// =============================================================================
+
+model User {
+  id                  String    @id @default(uuid())
+  email               String    @unique
+  passwordHash        String
+  role                Role      @default(USER)
+  isActive            Boolean   @default(true)
+  refreshTokenHash    String?
+  resetTokenHash      String?
+  resetTokenExpiresAt DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  profile            Profile?
+  cvs                CV[]
+  coverLetters       CoverLetter[]
+  applicationFolders ApplicationFolder[]
+  documents          Document[]
+  aiAnalyses         AIAnalysis[]
+  subscription       Subscription?
+
+  @@index([email])
+  @@index([role])
+}
+
+model Profile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  firstName       String
+  lastName        String
+  phone           String?
+  nationality     String?
+  currentCountry  String?
+  targetCountry   String?
+  targetField     String?
+  bio             String?  @db.Text
+  preferredLocale String   @default("fr")
+  avatarObjectKey String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model CV {
+  id            String   @id @default(uuid())
+  userId        String
+  title         String
+  targetRole    String?
+  languageCode  String   @default("fr")
+  templateStyle String   @default("modern")
+  currentData   Json
+  qualityScore  Int?
+  atsScore      Int?
+  sourceFileKey String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  versions     CVVersion[]
+  coverLetters CoverLetter[]
+
+  @@index([userId])
+  @@index([languageCode])
+}
+
+model CVVersion {
+  id            String   @id @default(uuid())
+  cvId          String
+  versionNumber Int
+  summaryNote   String?
+  snapshotData  Json
+  qualityScore  Int?
+  atsScore      Int?
+  createdAt     DateTime @default(now())
+
+  cv CV @relation(fields: [cvId], references: [id], onDelete: Cascade)
+
+  @@unique([cvId, versionNumber])
+  @@index([cvId])
+}
+
+model CoverLetter {
+  id                  String   @id @default(uuid())
+  userId              String
+  cvId                String?
+  applicationFolderId String?
+  title               String
+  recipientCompany    String?
+  recipientRole       String?
+  languageCode        String   @default("fr")
+  tone                String   @default("professional")
+  content             String   @db.Text
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cv                CV?                @relation(fields: [cvId], references: [id], onDelete: SetNull)
+  applicationFolder ApplicationFolder? @relation(fields: [applicationFolderId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([applicationFolderId])
+}
+
+model Country {
+  id       String  @id @default(uuid())
+  code     String  @unique
+  nameFr   String
+  nameEn   String
+  nameDe   String
+  nameAr   String
+  isActive Boolean @default(true)
+
+  applicationFolders ApplicationFolder[]
+
+  @@index([code])
+}
+
+model TrainingType {
+  id          String  @id @default(uuid())
+  code        String  @unique
+  nameFr      String
+  nameEn      String
+  nameDe      String
+  nameAr      String
+  description String? @db.Text
+
+  applicationFolders ApplicationFolder[]
+
+  @@index([code])
+}
+
+model Language {
+  id         String  @id @default(uuid())
+  code       String  @unique
+  nativeName String
+  isRtl      Boolean @default(false)
+
+  applicationFolders ApplicationFolder[]
+
+  @@index([code])
+}
+
+model ApplicationFolder {
+  id                String       @id @default(uuid())
+  userId            String
+  title             String
+  countryId         String
+  trainingTypeId    String
+  languageId        String
+  professionalField String
+  institution       String?
+  company           String?
+  status            FolderStatus @default(DRAFT)
+  deadline          DateTime?
+  notes             String?      @db.Text
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  country      Country       @relation(fields: [countryId], references: [id], onDelete: Restrict)
+  trainingType TrainingType  @relation(fields: [trainingTypeId], references: [id], onDelete: Restrict)
+  language     Language      @relation(fields: [languageId], references: [id], onDelete: Restrict)
+  checklist    Checklist?
+  documents    Document[]
+  coverLetters CoverLetter[]
+
+  @@index([userId])
+  @@index([countryId, trainingTypeId])
+  @@index([status])
+}
+
+model Document {
+  id                  String   @id @default(uuid())
+  userId              String
+  applicationFolderId String?
+  title               String
+  originalFilename    String
+  mimeType            String
+  sizeBytes           Int
+  objectKey           String   @unique
+  category            String   @default("attachment")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationFolder ApplicationFolder? @relation(fields: [applicationFolderId], references: [id], onDelete: SetNull)
+  checklistItems    ChecklistItem[]
+
+  @@index([userId])
+  @@index([applicationFolderId])
+}
+
+model Checklist {
+  id                  String   @id @default(uuid())
+  applicationFolderId String   @unique
+  title               String
+  countryCode         String
+  trainingCode        String
+  progressPercent     Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  applicationFolder ApplicationFolder @relation(fields: [applicationFolderId], references: [id], onDelete: Cascade)
+  items             ChecklistItem[]
+
+  @@index([countryCode, trainingCode])
+}
+
+model ChecklistItem {
+  id          String              @id @default(uuid())
+  checklistId String
+  title       String
+  description String?             @db.Text
+  category    String              @default("document")
+  isRequired  Boolean             @default(true)
+  status      ChecklistItemStatus @default(PENDING)
+  documentId  String?
+  comments    String?             @db.Text
+  sortOrder   Int                 @default(0)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  checklist Checklist @relation(fields: [checklistId], references: [id], onDelete: Cascade)
+  document  Document? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+
+  @@index([checklistId])
+  @@index([status])
+}
+
+model AIAnalysis {
+  id              String           @id @default(uuid())
+  userId          String
+  targetType      AITargetType
+  targetId        String
+  actionType      AIActionType
+  promptSummary   String
+  inputSnapshot   Json?
+  proposedChanges Json
+  explanation     String           @db.Text
+  status          AIAnalysisStatus @default(PENDING_CONFIRMATION)
+  appliedAt       DateTime?
+  createdAt       DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([targetType, targetId])
+  @@index([status])
+}
+
+model Subscription {
+  id             String             @id @default(uuid())
+  userId         String             @unique
+  plan           SubscriptionPlan   @default(FREE)
+  status         SubscriptionStatus @default(ACTIVE)
+  monthlyAiQuota Int                @default(30)
+  monthlyAiUsed  Int                @default(0)
+  renewsAt       DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

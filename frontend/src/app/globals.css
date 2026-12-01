@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #f8fafc;
+  --surface-card: #ffffff;
+  --text-main: #0f172a;
+}
+
+.dark {
+  --surface: #090d16;
+  --surface-card: #111827;
+  --text-main: #f8fafc;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text-main);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}

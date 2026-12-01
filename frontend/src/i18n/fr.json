@@ -1,0 +1,55 @@
+{
+  "appName": "CareerPilot AI",
+  "tagline": "Préparez, corrigez et gérez vos CV et dossiers internationaux",
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "cvs": "Mes CV",
+    "coverLetters": "Lettres de motivation",
+    "applications": "Dossiers & Checklists",
+    "assistant": "Assistant IA",
+    "profile": "Profil & Paramètres",
+    "admin": "Administration",
+    "logout": "Déconnexion",
+    "login": "Connexion",
+    "register": "Créer un compte"
+  },
+  "dashboard": {
+    "welcome": "Bienvenue",
+    "subtitle": "Pilotez vos candidatures internationales avec précision",
+    "totalCvs": "CV créés",
+    "totalLetters": "Lettres générées",
+    "activeFolders": "Dossiers actifs",
+    "avgScore": "Score ATS moyen",
+    "folderProgress": "Progression des dossiers",
+    "quickActions": "Actions rapides",
+    "newCv": "Nouveau CV",
+    "newLetter": "Nouvelle lettre",
+    "newFolder": "Nouveau dossier",
+    "openAssistant": "Ouvrir l'Assistant IA",
+    "noFolders": "Aucun dossier de candidature pour le moment.",
+    "recentAnalyses": "Analyses IA récentes"
+  },
+  "auth": {
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "forgotPassword": "Mot de passe oublié ?",
+    "resetPassword": "Réinitialiser le mot de passe",
+    "noAccount": "Pas encore de compte ?",
+    "haveAccount": "Déjà inscrit ?"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "exportPdf": "Exporter PDF",
+    "loading": "Chargement...",
+    "search": "Rechercher...",
+    "confirmApply": "Confirmer et appliquer",
+    "reject": "Rejeter"
+  }
+}

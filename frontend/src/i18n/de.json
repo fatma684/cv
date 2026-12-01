@@ -1,0 +1,55 @@
+{
+  "appName": "CareerPilot AI",
+  "tagline": "Lebensläufe, Anschreiben und internationale Bewerbungen professionell verwalten",
+  "nav": {
+    "dashboard": "Dashboard",
+    "cvs": "Lebensläufe",
+    "coverLetters": "Anschreiben",
+    "applications": "Bewerbungsmappen",
+    "assistant": "KI-Assistent",
+    "profile": "Profil & Einstellungen",
+    "admin": "Administration",
+    "logout": "Abmelden",
+    "login": "Anmelden",
+    "register": "Konto erstellen"
+  },
+  "dashboard": {
+    "welcome": "Willkommen",
+    "subtitle": "Steuern Sie Ihre internationalen Bewerbungen präzise",
+    "totalCvs": "Erstellte Lebensläufe",
+    "totalLetters": "Anschreiben",
+    "activeFolders": "Aktive Mappen",
+    "avgScore": "Durchschn. ATS-Wert",
+    "folderProgress": "Fortschritt der Bewerbungen",
+    "quickActions": "Schnellaktionen",
+    "newCv": "Neuer Lebenslauf",
+    "newLetter": "Neues Anschreiben",
+    "newFolder": "Neue Mappe",
+    "openAssistant": "KI-Assistent öffnen",
+    "noFolders": "Noch keine Bewerbungsmappe vorhanden.",
+    "recentAnalyses": "Aktuelle KI-Analysen"
+  },
+  "auth": {
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "forgotPassword": "Passwort vergessen?",
+    "resetPassword": "Passwort zurücksetzen",
+    "noAccount": "Noch kein Konto?",
+    "haveAccount": "Bereits registriert?"
+  },
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "exportPdf": "PDF exportieren",
+    "loading": "Wird geladen...",
+    "search": "Suchen...",
+    "confirmApply": "Bestätigen & Anwenden",
+    "reject": "Ablehnen"
+  }
+}
