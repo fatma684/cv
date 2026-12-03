@@ -11,6 +11,7 @@ import {
   Plus,
   Sparkles,
 } from 'lucide-react';
+import { DashboardMatches } from '@/components/jobs/dashboard-matches';
 import { apiFetch } from '@/lib/api-client';
 import { useAuth } from '@/providers/auth-provider';
 import { useI18n } from '@/providers/i18n-provider';
@@ -67,30 +68,27 @@ export default function DashboardPage() {
   };
 
   const statCards = [
-    { label: t.dashboard.totalCvs, value: stats.totalCvs, icon: FileText, color: 'text-brand-600' },
-    { label: t.dashboard.totalLetters, value: stats.totalCoverLetters, icon: Mail, color: 'text-indigo-600' },
-    { label: t.dashboard.activeFolders, value: stats.activeFolders, icon: FolderKanban, color: 'text-emerald-600' },
-    { label: t.dashboard.avgScore, value: `${stats.avgAtsScore}%`, icon: Gauge, color: 'text-amber-600' },
+    { label: t.dashboard.totalCvs, value: stats.totalCvs, icon: FileText },
+    { label: t.dashboard.totalLetters, value: stats.totalCoverLetters, icon: Mail },
+    { label: t.dashboard.activeFolders, value: stats.activeFolders, icon: FolderKanban },
+    { label: t.dashboard.avgScore, value: `${stats.avgAtsScore}%`, icon: Gauge },
   ];
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-[32px]">
             {t.dashboard.welcome}, {user?.profile?.firstName || user?.email}
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-slate-600 dark:text-slate-400">
             {t.dashboard.subtitle}
           </p>
         </div>
-        {summary?.subscription && (
-          <div className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs dark:border-slate-800 dark:bg-slate-900">
-            <span className="font-semibold">Quota IA :</span>{' '}
-            {summary.subscription.monthlyAiUsed} / {summary.subscription.monthlyAiQuota} ({summary.subscription.plan})
-          </div>
-        )}
+        <Link href="/jobs" className="btn-primary">{t.jobs.seeAll}</Link>
       </div>
+
+      <DashboardMatches />
 
       {/* Stat Cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -99,15 +97,15 @@ export default function DashboardPage() {
           return (
             <div
               key={card.label}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="card p-5"
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
                   {card.label}
                 </span>
-                <Icon className={`h-5 w-5 ${card.color}`} />
+                <Icon className="h-5 w-5 text-slate-500" aria-hidden />
               </div>
-              <div className="mt-3 text-3xl font-bold">
+              <div className="mt-3 font-mono text-3xl font-semibold">
                 {loading ? '—' : card.value}
               </div>
             </div>
@@ -116,30 +114,27 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick Actions */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="text-base font-semibold">{t.dashboard.quickActions}</h2>
+      <div className="card p-6">
+        <h2 className="text-[17px] font-semibold">{t.dashboard.quickActions}</h2>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link
-            href="/cvs"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700"
-          >
+          <Link href="/cvs" className="btn-primary">
             <Plus className="h-4 w-4" /> {t.dashboard.newCv}
           </Link>
           <Link
             href="/cover-letters"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+            className="btn-secondary"
           >
             <Mail className="h-4 w-4" /> {t.dashboard.newLetter}
           </Link>
           <Link
             href="/applications"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+            className="btn-secondary"
           >
             <FolderKanban className="h-4 w-4" /> {t.dashboard.newFolder}
           </Link>
           <Link
             href="/assistant"
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+            className="btn-primary"
           >
             <Bot className="h-4 w-4" /> {t.dashboard.openAssistant}
           </Link>
@@ -148,8 +143,8 @@ export default function DashboardPage() {
 
       {/* Folder Progress & Recent AI Analyses */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-base font-semibold">{t.dashboard.folderProgress}</h2>
+        <div className="card p-6">
+          <h2 className="text-[17px] font-semibold">{t.dashboard.folderProgress}</h2>
           <div className="mt-4 space-y-4">
             {!summary || summary.folders.length === 0 ? (
               <p className="text-sm text-slate-500">{t.dashboard.noFolders}</p>
@@ -179,9 +174,9 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="flex items-center gap-2 text-base font-semibold">
-            <Sparkles className="h-4 w-4 text-indigo-500" />
+        <div className="card p-6">
+          <h2 className="flex items-center gap-2 text-[17px] font-semibold">
+            <Sparkles className="h-4 w-4 text-brand-500" />
             {t.dashboard.recentAnalyses}
           </h2>
           <div className="mt-4 space-y-3">

@@ -11,7 +11,26 @@
     "admin": "Admin",
     "logout": "Sign out",
     "login": "Sign in",
-    "register": "Create account"
+    "register": "Create account",
+    "jobs": "Job matches",
+    "groupFind": "Find",
+    "groupApply": "Apply",
+    "groupGrow": "Grow",
+    "groupAccount": "Account",
+    "aiUses": "AI uses",
+    "plan": "Plan",
+    "autopilot": "Autopilot",
+    "inbox": "Inbox",
+    "learning": "Skills plan",
+    "interview": "Interview prep",
+    "billing": "Plan & payments",
+    "postings": "Postings",
+    "cohort": "Cohort placement",
+    "groupHiring": "Hiring",
+    "groupSchool": "Career office",
+    "groupOps": "Operations",
+    "notifications": "Notifications",
+    "noNotifications": "Nothing waiting for you."
   },
   "dashboard": {
     "welcome": "Welcome",
@@ -50,6 +69,565 @@
     "loading": "Loading...",
     "search": "Search...",
     "confirmApply": "Confirm & Apply",
-    "reject": "Reject"
+    "reject": "Reject",
+    "exportWord": "Export Word"
+  },
+  "landing": {
+    "badge": "Jobs · Ausbildung · Internships abroad",
+    "title": "Upload your CV. Get the jobs that fit you — and exactly what's missing.",
+    "subtitle": "CareerPilot scans official job boards every day, scores each offer against your CV, and tells you which documents, skills and fixes you need before you apply.",
+    "ctaPrimary": "Find my matches",
+    "ctaSecondary": "See how it works",
+    "note": "Free plan · No credit card · Your CV is only analysed with your consent",
+    "bestMatch": "Your best match today",
+    "updated": "updated 2 h ago",
+    "demoTitle": "Mechatronics Ausbildung",
+    "demoMeta": "Example GmbH · Stuttgart · Sept 2027",
+    "demoFit1": "German B1 required — you have it",
+    "demoFit2": "Technical baccalaureate matches",
+    "demoMiss1": "Missing: certified diploma translation",
+    "demoMiss2": "Add \"SPS / PLC\" to your CV",
+    "fixApply": "Fix & apply",
+    "howTitle": "How it works",
+    "stepLabel": "STEP",
+    "steps": [
+      {
+        "title": "Tell us your goal",
+        "text": "Job, Ausbildung or internship. Country, city, field — 2 minutes."
+      },
+      {
+        "title": "Upload or build your CV",
+        "text": "We score it for quality and ATS, then search official job boards for you."
+      },
+      {
+        "title": "Get matches + a to-do list",
+        "text": "Each match shows why you fit and what's missing: documents, skills, CV fixes."
+      },
+      {
+        "title": "Apply with a ready folder",
+        "text": "One click creates the checklist. We remind you before deadlines."
+      }
+    ],
+    "features": [
+      {
+        "title": "Daily job alerts",
+        "text": "By email or Telegram. Only offers that really fit you."
+      },
+      {
+        "title": "Country-specific checklists",
+        "text": "Germany → Ausbildung: every required paper, with status and uploads."
+      },
+      {
+        "title": "AI you stay in control of",
+        "text": "Every AI change is a suggestion. Nothing is saved until you confirm."
+      }
+    ],
+    "privacy": "Privacy (GDPR)"
+  },
+  "onboarding": {
+    "stepOf": "Step {n} of 4",
+    "back": "Back",
+    "continue": "Continue",
+    "finish": "Find my jobs",
+    "saving": "Finding your matches…",
+    "skip": "Skip for now",
+    "q1Title": "What are you looking for?",
+    "q1Sub": "You can pick more than one. We use this to search the right job boards.",
+    "types": {
+      "JOB": {
+        "label": "Job",
+        "desc": "Full-time or part-time position"
+      },
+      "AUSBILDUNG": {
+        "label": "Ausbildung",
+        "desc": "Paid vocational training, 2–3.5 years"
+      },
+      "INTERNSHIP": {
+        "label": "Internship",
+        "desc": "Praktikum, 2–12 months"
+      }
+    },
+    "q2Title": "Where do you want to go?",
+    "country": "Country",
+    "countryNote": "Automatic job search currently covers Germany. Other countries: matches from offers added by partners.",
+    "cities": "Cities (optional)",
+    "citiesHint": "Separate with commas. Empty = whole country.",
+    "remote": "Remote offers too",
+    "q3Title": "Your field",
+    "field": "Professional field",
+    "fieldHint": "e.g. Mechatronics, Nursing, IT, Hotel",
+    "keywords": "Job titles to search",
+    "keywordsHint": "Separate with commas, in the language of the country (e.g. Mechatroniker, Elektroniker).",
+    "q4Title": "Your CV and alerts",
+    "cv": "CV used for matching",
+    "cvNone": "You don't have a CV yet.",
+    "createCv": "Create or import a CV",
+    "alerts": "Job alerts",
+    "email": "Email",
+    "telegram": "Telegram",
+    "none": "No alerts",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "telegramId": "Telegram chat ID",
+    "telegramHint": "Send /start to our bot, then paste the chat ID it replies with.",
+    "consent": "I agree that my CV is analysed (also by AI) and compared with job offers. I can withdraw this anytime in Profile.",
+    "consentRequired": "Your consent is needed to find matches.",
+    "pickOne": "Pick at least one option.",
+    "fieldRequired": "Tell us your field."
+  },
+  "jobs": {
+    "title": "Job matches",
+    "subtitle": "Found by our daily scan and scored against your CV.",
+    "scanNow": "Scan again now",
+    "scanning": "Scanning…",
+    "scanDone": "{n} new matches",
+    "tabs": {
+      "NEW": "New",
+      "SAVED": "Saved",
+      "APPLIED": "Applied",
+      "DISMISSED": "Dismissed"
+    },
+    "allTypes": "All types",
+    "type": "Type",
+    "minScore": "Min score",
+    "empty": "Nothing here yet.",
+    "emptyNew": "No new matches right now. New offers arrive every 6 hours — or improve your CV keywords to match more.",
+    "setupTitle": "Turn on job matching",
+    "setupText": "Answer 4 quick questions and we will start finding jobs, Ausbildung places and internships that fit your CV.",
+    "setup": "Set up in 2 minutes",
+    "view": "View",
+    "save": "Save",
+    "saved": "Saved",
+    "dismiss": "Not interested",
+    "restore": "Restore",
+    "match": "match",
+    "missingCount": "{n} to fix",
+    "allGood": "Nothing missing",
+    "back": "All matches",
+    "openOffer": "Open original offer",
+    "deadline": "Deadline",
+    "starts": "Starts",
+    "posted": "Posted",
+    "whyFit": "Why you fit",
+    "whatsMissing": "What's missing",
+    "documents": "Documents",
+    "skills": "Skills & CV",
+    "bestPractices": "Best practices for this offer",
+    "noneMissing": "Nothing missing — you can apply.",
+    "noReasons": "Partial match: check the offer details.",
+    "improveCv": "Improve my CV for this job",
+    "coverLetter": "Write cover letter",
+    "startApplication": "Start application",
+    "openFolder": "Open application folder",
+    "applying": "Creating folder…",
+    "aiPending": "AI suggestion ready. Nothing is saved until you confirm it.",
+    "review": "Review changes",
+    "addToCv": "Add to CV",
+    "source": "Source",
+    "topThisWeek": "Top matches",
+    "seeAll": "See all matches",
+    "missingForBest": "Missing for your best match",
+    "newMatches": "New matches",
+    "keywordsTitle": "Keywords employers ask for",
+    "keywordsHint": "From your matched offers. Add only what is true for you.",
+    "inOffers": "in {n} offers",
+    "add": "Add",
+    "preferencesTitle": "Job preferences",
+    "preferencesHint": "Used by the daily job scan. Saving runs a new match.",
+    "privacyTitle": "Privacy",
+    "consentLabel": "Allow analysis of my CV and matching with job offers",
+    "consentOff": "Matching is paused. Your CV is no longer analysed or compared with offers.",
+    "deleteMatches": "Delete all my matches",
+    "deleteConfirm": "Delete all matches (applied ones are kept)?",
+    "deleted": "Matches deleted.",
+    "savedOk": "Preferences saved.",
+    "requestedByOffer": "Requested by the offer",
+    "requiredByCountry": "Required for this country",
+    "remote": "Remote",
+    "closed": "No longer published",
+    "via": "Source: {n}"
+  },
+  "automation": {
+    "title": "Automation",
+    "users": "Users",
+    "offersToday": "Offers fetched (24 h)",
+    "matchesToday": "Matches created (24 h)",
+    "failed": "Failed runs (24 h)",
+    "consenting": "Users with matching on",
+    "runs": "n8n workflow runs",
+    "workflow": "Workflow",
+    "status": "Status",
+    "when": "When",
+    "message": "Details",
+    "sources": "Offers by source",
+    "empty": "No runs yet. Import the workflows from n8n/workflows into n8n and activate them.",
+    "openN8n": "Open n8n",
+    "boardsTitle": "Company career pages",
+    "boardsText": "Companies whose public Greenhouse, Lever or Ashby job boards are scanned twice a day.",
+    "provider": "ATS",
+    "slug": "Board slug",
+    "slugHint": "From the career page URL, e.g. boards.greenhouse.io/gitlab → gitlab",
+    "company": "Company name",
+    "add": "Add board",
+    "adding": "Checking board…",
+    "scanNow": "Scan now",
+    "scanning": "Scanning…",
+    "active": "Active",
+    "lastScan": "Last scan",
+    "postings": "Postings",
+    "remove": "Remove",
+    "removeConfirm": "Stop watching this company? Its open offers will be marked as no longer published.",
+    "noBoards": "No company boards yet. Add one above.",
+    "never": "Never",
+    "scanResult": "{n} offers updated"
+  },
+  "account": {
+    "planTitle": "Plan & usage",
+    "plan": "Current plan",
+    "aiUsage": "AI generations this month",
+    "resetsOn": "Resets on {date}",
+    "plansSoon": "Paid plans are not on sale yet. Prices below are what we plan to charge.",
+    "perMonth": "TND / month",
+    "aiPerMonth": "{n} AI generations / month",
+    "dataTitle": "Your data",
+    "dataText": "Download everything we store about you, or delete your account for good.",
+    "export": "Download my data (JSON)",
+    "exporting": "Preparing…",
+    "deleteTitle": "Delete my account",
+    "deleteText": "This permanently removes your profile, CVs, letters, application folders, uploaded files and job matches. It cannot be undone.",
+    "password": "Current password",
+    "typeDelete": "Type DELETE to confirm",
+    "deleteBtn": "Delete my account permanently",
+    "deleting": "Deleting…",
+    "planNames": {
+      "FREE": "Free",
+      "STUDENT": "Student",
+      "PRO": "Professional",
+      "AUTOPILOT": "Career Autopilot",
+      "ENTERPRISE": "Enterprise"
+    },
+    "payWithKonnect": "Pay securely by card, e-DINAR or Konnect wallet. Paid plans do not renew automatically.",
+    "buyMonth": "{n} TND / month",
+    "buyYear": "{n} TND / year",
+    "redirecting": "Redirecting…",
+    "paidUntil": "paid until {date}",
+    "paymentsTitle": "Payments",
+    "periods": {
+      "MONTHLY": "1 month",
+      "YEARLY": "1 year"
+    },
+    "paymentStatus": {
+      "PENDING": "Pending",
+      "COMPLETED": "Paid",
+      "FAILED": "Failed"
+    },
+    "paymentResult": {
+      "completed": "Payment confirmed. Your plan is active.",
+      "pending": "Payment not confirmed yet. If you paid, refresh in a minute.",
+      "failed": "The payment could not be verified. You were not charged for a plan.",
+      "error": "We could not verify the payment. If you were charged, contact support."
+    }
+  },
+  "cvFix": {
+    "subtitle": "Edit on the left, see your CV on the right. Red circles show what to fix — they never appear in your download.",
+    "title": "Correction",
+    "intro": "We read your CV the way recruiters' software does. Each mistake is circled in red on your CV.",
+    "score": "CV score",
+    "left": "{n} mistakes to fix",
+    "leftOne": "1 mistake to fix",
+    "ready": "No mistakes left. Your CV is ready to send.",
+    "mistake": "Mistake {n}",
+    "fix": "Fix",
+    "showMe": "Show me",
+    "askAi": "Improve with AI",
+    "fixed": "Fixed",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "preview": "Your CV",
+    "linkLabel": "GitHub, LinkedIn or portfolio link",
+    "phoneLabel": "Phone number",
+    "langName": "Language",
+    "langLevel": "Level",
+    "degree": "Degree",
+    "institution": "School or university",
+    "year": "Year",
+    "loadError": "Could not load the corrections.",
+    "m": {
+      "no-link": {
+        "t": "no GitHub or LinkedIn link",
+        "why": "Recruiters open your profile link before they call you.",
+        "note": "No link: recruiters look for it first"
+      },
+      "no-phone": {
+        "t": "no phone number",
+        "why": "Many recruiters call before they write. Add a number you answer.",
+        "note": "How do they call you?"
+      },
+      "short-summary": {
+        "t": "profile too short",
+        "why": "Write 3 lines: what you do, with what, and what you are looking for.",
+        "note": "Say what you do in 3 lines"
+      },
+      "no-experience": {
+        "t": "no experience",
+        "why": "Add internships, your final-year project or student jobs.",
+        "note": "Add your internships and projects"
+      },
+      "thin-experience": {
+        "t": "experience too short",
+        "why": "Describe what you built, with which tools, for whom.",
+        "note": "Too short: what did you build?"
+      },
+      "no-numbers": {
+        "t": "no numbers in your experience",
+        "why": "Say how much: how many users, endpoints, clients, % faster.",
+        "note": "No numbers: how many? who used it?"
+      },
+      "no-education": {
+        "t": "no education",
+        "why": "Most offers ask for a degree. Add your latest one.",
+        "note": "Where did you study?"
+      },
+      "few-skills": {
+        "t": "too few skills",
+        "why": "List 6 to 12 skills that job offers in your field ask for.",
+        "note": "Add more skills from job offers"
+      },
+      "no-languages": {
+        "t": "no Languages section",
+        "why": "Most job offers ask for your English or French level. Add it.",
+        "note": "Missing: your languages and levels"
+      }
+    }
+  },
+  "notify": {
+    "newMatches": "{n} new matches today",
+    "approvals": "{n} applications waiting for your yes",
+    "emails": "{n} recruiter emails to review",
+    "invitations": "{n} employer invitations",
+    "advising": "Your school offered you advising",
+    "accepted": "{n} candidates accepted your invitation",
+    "failedRuns": "{n} automation runs failed",
+    "pendingPayments": "{n} payments still pending"
+  },
+  "authx": {
+    "accountType": "I am",
+    "types": {
+      "candidate": "A candidate",
+      "employer": "An employer",
+      "university": "A university"
+    },
+    "organization": "Company or university name"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "subtitle": "Prepares applications that follow your rules, and stops when it isn’t sure. It never sends anything for you.",
+    "on": "Running",
+    "off": "Paused",
+    "modeTitle": "How much should it do?",
+    "modes": {
+      "SUGGEST": {
+        "title": "Suggest",
+        "text": "Only lists offers that pass your rules."
+      },
+      "PREPARE": {
+        "title": "Prepare",
+        "text": "Prepares each application and waits for your yes."
+      },
+      "AUTO_PREPARE": {
+        "title": "Prepare everything",
+        "text": "Builds the folder right away; you still send it yourself."
+      }
+    },
+    "waiting": "Waiting for you · {n}",
+    "empty": "All caught up. New applications appear here when an offer passes your rules.",
+    "approve": "Prepare the application",
+    "skip": "Skip",
+    "openFolder": "Open the folder",
+    "stopped": "Stopped — missing: {list}",
+    "ready": "Ready to prepare",
+    "approved": "Prepared",
+    "skipped": "Skipped",
+    "history": "Already decided",
+    "rules": "Your rules",
+    "minScore": "Minimum score",
+    "maxPerDay": "At most per day",
+    "never": "Never apply to",
+    "neverHint": "Company names, separated by commas",
+    "safety": "Always stops at a missing paper or an offer that closed. You send every application yourself and record the proof.",
+    "save": "Save rules",
+    "saved": "Rules saved."
+  },
+  "inbox": {
+    "title": "Inbox",
+    "subtitle": "Recruiter emails you forward to",
+    "copy": "Copy the address",
+    "copied": "Copied",
+    "empty": "No emails yet. Forward a recruiter’s email to your address and it appears here.",
+    "kinds": {
+      "INTERVIEW": "Interview",
+      "DOCUMENTS": "Papers asked",
+      "RECEIVED": "Received",
+      "REJECTION": "Rejection",
+      "OTHER": "Other"
+    },
+    "understood": "We understood:",
+    "meaning": {
+      "INTERVIEW": "an interview invitation — moves the application to Interview.",
+      "DOCUMENTS": "they ask for papers — adds them to the checklist.",
+      "RECEIVED": "your application was received — marks it sent, with this email as proof.",
+      "REJECTION": "a rejection — closes the application.",
+      "OTHER": "nothing to change."
+    },
+    "apply": "Apply to the application",
+    "applied": "Done",
+    "linked": "linked to “{title}”",
+    "notLinked": "not linked to an application",
+    "reply": "Suggested reply — we never send it for you",
+    "copyReply": "Copy reply",
+    "select": "Pick a message on the left."
+  },
+  "learning": {
+    "title": "Skills plan",
+    "subtitle": "Built from your {n} current matches.",
+    "gaps": "Gaps, by how many matches ask for them",
+    "share": "{n}% of your matches",
+    "empty": "No gaps yet — or no matches. Set up matching first.",
+    "week": "Plan · {skill}",
+    "pick": "Plan it",
+    "noneSelected": "Pick a skill to get a step-by-step plan."
+  },
+  "interview": {
+    "title": "Interview prep",
+    "subtitle": "Questions built from the offer and your CV.",
+    "pick": "Pick an offer",
+    "noMatch": "Open an offer from your matches and choose “Prepare the interview”.",
+    "start": "Prepare the interview",
+    "types": {
+      "technical": "Technical",
+      "behavioural": "Behavioural",
+      "hr": "HR",
+      "language": "Language"
+    },
+    "question": "Question {n} of {m}",
+    "why": "Why they may ask:",
+    "answer": "Your answer",
+    "feedback": "Get feedback",
+    "next": "Next question",
+    "fbTitle": "Feedback",
+    "fbEmpty": "Answer, then ask for feedback. We check structure (situation, action, result), numbers and length.",
+    "length": "{w} words · about {s} s spoken",
+    "checks": {
+      "situation": "Situation",
+      "action": "Your action",
+      "result": "Result",
+      "numbers": "A number",
+      "length": "Length (30 s – 2 min)",
+      "ownership": "Says “I”, not only “we”"
+    }
+  },
+  "billing": {
+    "title": "Plan & payments",
+    "subtitle": "Paid once, never renewed behind your back."
+  },
+  "sharing": {
+    "title": "Who can see me",
+    "visible": "Employers can find me (score and skills only; my name appears only if I accept an invitation)",
+    "school": "Share my progress with my school",
+    "schoolCode": "My school’s code",
+    "saved": "Saved."
+  },
+  "invitations": {
+    "title": "Employer invitations",
+    "from": "{company} invites you to apply",
+    "accept": "Accept",
+    "decline": "Decline",
+    "status": {
+      "PENDING": "Waiting for you",
+      "ACCEPTED": "Accepted",
+      "DECLINED": "Declined"
+    }
+  },
+  "employer": {
+    "title": "Postings",
+    "subtitle": "Posting internships and jobs is free. Candidates who chose to be visible are scored against each posting.",
+    "new": "New posting",
+    "closeForm": "Close the form",
+    "fTitle": "Title",
+    "type": "Type",
+    "country": "Country (2 letters)",
+    "city": "City",
+    "remote": "Remote possible",
+    "skills": "Must-have skills",
+    "skillsHint": "Separated by commas",
+    "description": "Description (20 characters minimum)",
+    "deadline": "Closes on",
+    "publish": "Publish posting",
+    "live": "Postings · {n}",
+    "colPosting": "Posting",
+    "colStrong": "Strong matches",
+    "colInvites": "Invitations",
+    "colCloses": "Closes",
+    "shortlist": "Shortlist",
+    "close": "Close",
+    "closed": "Closed",
+    "none": "No postings yet.",
+    "back": "All postings",
+    "shortlistTitle": "Shortlist · {title}",
+    "shortlistSub": "Only candidates who chose to be visible. Names and contacts appear when they accept.",
+    "left": "Invitations left: {n} of 10",
+    "invite": "Invite to apply",
+    "invited": "Invited",
+    "anon": "Candidate",
+    "noCands": "No visible candidate above 60 yet. Matching runs every day."
+  },
+  "university": {
+    "title": "Cohort · {code}",
+    "subtitle": "Figures only from the {n} students who chose to share with their school.",
+    "all": "All programs",
+    "applied": "Applied at least once",
+    "interviews": "Reached an interview",
+    "offers": "Got an offer",
+    "gaps": "Asked by employers, missing in the cohort",
+    "gapShare": "{n}% of matches",
+    "needHelp": "Students without a strong match",
+    "offer": "Offer advising",
+    "offered": "Offered",
+    "none": "No student shares with your school yet. Give them your code: {code}",
+    "noGaps": "No data yet."
+  },
+  "pricing": {
+    "title": "Prices in dinars. Paid once, never renewed behind your back.",
+    "monthly": "Monthly",
+    "yearly": "Yearly · 2 months free",
+    "perMonth": "TND / month",
+    "perYear": "TND / year",
+    "start": "Start free",
+    "choose": "Choose {name}",
+    "ai": "{n} AI uses a month",
+    "for": {
+      "FREE": "Try it with one CV",
+      "STUDENT": "Internships, PFE, first jobs",
+      "PRO": "Active search, several countries",
+      "AUTOPILOT": "Applications prepared for you"
+    },
+    "note": "Card, e-DINAR or Konnect wallet. Plans end on their date and you go back to Free with everything kept.",
+    "navLabel": "Pricing"
+  },
+  "adminx": {
+    "payments": "Payments",
+    "audit": "Audit log",
+    "attention": "Payments needing attention",
+    "paid30": "{n} paid in the last 30 days · {amount} TND",
+    "recheck": "Ask Konnect again",
+    "rechecking": "Checking…",
+    "none": "Nothing needs attention.",
+    "when": "When",
+    "user": "User",
+    "action": "Action",
+    "target": "Target",
+    "amount": "Amount",
+    "status": "Status"
   }
 }

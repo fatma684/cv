@@ -18,8 +18,9 @@ import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagg
 import { Response } from 'express';
 import { AuthenticatedUser, CurrentUser } from '../auth/decorators/auth.decorators';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { sendDocument } from '../common/documents/download';
 import { CvsService } from './cvs.service';
-import { AnalyzeCvDto, CreateCvDto, UpdateCvDto } from './dto/cv.dto';
+import { AnalyzeCvDto, CreateCvDto, DuplicateCvDto, UpdateCvDto } from './dto/cv.dto';
 
 @ApiTags('CVs')
 @ApiBearerAuth()
@@ -89,6 +90,25 @@ export class CvsController {
     return this.cvsService.restoreVersion(user.id, id, versionId);
   }
 
+  @Post(':id/duplicate')
+  @ApiOperation({ summary: 'Create another language version of this CV' })
+  duplicate(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: DuplicateCvDto,
+  ) {
+    return this.cvsService.duplicate(user.id, id, dto.languageCode);
+  }
+
+  @Get(':id/corrections')
+  @ApiOperation({ summary: 'CV score and the concrete mistakes to fix' })
+  corrections(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.cvsService.corrections(user.id, id);
+  }
+
   @Post(':id/analyze')
   @ApiOperation({ summary: 'Run structure quality and ATS scoring analysis' })
   analyze(
@@ -106,10 +126,19 @@ export class CvsController {
     @Param('id', ParseUUIDPipe) id: string,
     @Res() res: Response,
   ) {
-    const { buffer, filename } = await this.cvsService.exportPdf(user.id, id);
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-    res.send(buffer);
+    const { buffer, title } = await this.cvsService.exportDocument(user.id, id, 'pdf');
+    sendDocument(res, buffer, title, 'pdf');
+  }
+
+  @Get(':id/export-docx')
+  @ApiOperation({ summary: 'Export CV as Word (.docx)' })
+  async exportDocx(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Res() res: Response,
+  ) {
+    const { buffer, title } = await this.cvsService.exportDocument(user.id, id, 'docx');
+    sendDocument(res, buffer, title, 'docx');
   }
 
   @Delete(':id')

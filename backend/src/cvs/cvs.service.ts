@@ -4,6 +4,8 @@ import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { CvAnalyzerService } from './cv-analyzer.service';
 import { CvParserService } from './cv-parser.service';
+import { CvDocxService } from './cv-docx.service';
+import { findCvMistakes } from './cv-mistakes';
 import { CvPdfService } from './cv-pdf.service';
 import { CvContentData } from './cv.types';
 import { CreateCvDto, UpdateCvDto } from './dto/cv.dto';
@@ -16,6 +18,7 @@ export class CvsService {
     private readonly analyzer: CvAnalyzerService,
     private readonly parser: CvParserService,
     private readonly pdfService: CvPdfService,
+    private readonly docxService: CvDocxService,
   ) {}
 
   async findAll(userId: string) {
@@ -156,6 +159,29 @@ export class CvsService {
     });
   }
 
+  /**
+   * Starts another language version of a CV: a copy with the new language, same content.
+   * The frontend then asks the AI assistant for a translation proposal the user reviews.
+   */
+  async duplicate(userId: string, id: string, languageCode: string) {
+    const cv = await this.findOne(userId, id);
+    const base = cv.title.replace(/\s*\((FR|EN|DE|AR)\)$/i, '');
+    return this.create(userId, {
+      title: `${base} (${languageCode.toUpperCase()})`.slice(0, 160),
+      languageCode,
+      targetRole: cv.targetRole ?? undefined,
+      currentData: cv.currentData as unknown as CvContentData,
+    });
+  }
+
+  /** CV score (average of structure quality and ATS) plus the list of concrete mistakes to fix. */
+  async corrections(userId: string, id: string) {
+    const cv = await this.findOne(userId, id);
+    const data = cv.currentData as unknown as CvContentData;
+    const report = this.analyzer.analyze(data);
+    return { score: Math.round((report.qualityScore + report.atsScore) / 2), mistakes: findCvMistakes(data) };
+  }
+
   async analyzeCv(userId: string, id: string, jobDescription?: string) {
     const cv = await this.findOne(userId, id);
     const report = this.analyzer.analyze(
@@ -174,14 +200,15 @@ export class CvsService {
     return report;
   }
 
-  async exportPdf(userId: string, id: string) {
+  /** Builds the CV file in the requested format, in the CV's language (Arabic is laid out right-to-left). */
+  async exportDocument(userId: string, id: string, format: 'pdf' | 'docx') {
     const cv = await this.findOne(userId, id);
-    const buffer = await this.pdfService.generatePdf(
-      cv.title,
-      cv.currentData as unknown as CvContentData,
-    );
-    const safeFilename = cv.title.replace(/[^a-zA-Z0-9_-]/g, '_') || 'cv';
-    return { buffer, filename: `${safeFilename}.pdf` };
+    const data = cv.currentData as unknown as CvContentData;
+    const buffer =
+      format === 'docx'
+        ? await this.docxService.generateDocx(cv.title, data, cv.languageCode)
+        : await this.pdfService.generatePdf(cv.title, data, cv.languageCode);
+    return { buffer, title: cv.title || 'cv' };
   }
 
   async remove(userId: string, id: string) {

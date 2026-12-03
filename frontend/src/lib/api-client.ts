@@ -77,4 +77,15 @@ export async function apiFetch<T>(
   return res.json() as Promise<T>;
 }
 
+/** Downloads an authenticated file (PDF/DOCX export) under a readable name, keeping non-Latin titles. */
+export async function downloadFile(path: string, title: string, ext: 'pdf' | 'docx') {
+  const res = await apiFetch<Response>(path, { raw: true });
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${title.replace(/[\\/:*?"<>|]/g, '_').trim() || 'document'}.${ext}`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export { API_BASE };

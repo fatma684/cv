@@ -1,8 +1,9 @@
 'use client';
 
+import { PageHeader } from '@/components/layout/page-header';
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Bot, CheckCircle2, Sparkles, XCircle } from 'lucide-react';
+import { CheckCircle2, Sparkles, XCircle } from 'lucide-react';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { useI18n } from '@/providers/i18n-provider';
 
@@ -101,15 +102,9 @@ function AssistantContent() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="flex flex-col gap-[22px]">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <Bot className="h-6 w-6 text-indigo-600" />
-          {t.nav.assistant}
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          L’IA prépare une proposition détaillée et attend votre confirmation explicite avant toute modification définitive.
-        </p>
+        <PageHeader title={t.nav.assistant} subtitle="L’IA prépare une proposition détaillée et attend votre confirmation explicite avant toute modification définitive." />
       </div>
 
       {error && (
@@ -120,7 +115,7 @@ function AssistantContent() {
 
       <form
         onSubmit={handlePropose}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+        className="space-y-4 card p-6"
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <select
@@ -131,7 +126,7 @@ function AssistantContent() {
               setTargetId('');
               if (next === 'APPLICATION_FOLDER') setActionType('FOLDER_AUDIT');
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="field"
           >
             <option value="CV">CV</option>
             <option value="COVER_LETTER">Lettre de motivation</option>
@@ -141,7 +136,7 @@ function AssistantContent() {
           <select
             value={targetId}
             onChange={(e) => setTargetId(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="field"
           >
             {currentTargets.length === 0 ? (
               <option value="">Aucun élément disponible</option>
@@ -157,7 +152,7 @@ function AssistantContent() {
           <select
             value={actionType}
             onChange={(e) => setActionType(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="field"
           >
             <option value="GRAMMAR_FIX">Correction grammaticale</option>
             <option value="EXPERIENCE_ENHANCE">Améliorer les expériences</option>
@@ -171,7 +166,7 @@ function AssistantContent() {
           <select
             value={targetLanguage}
             onChange={(e) => setTargetLanguage(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="field"
           >
             <option value="fr">Français</option>
             <option value="de">Deutsch</option>
@@ -185,13 +180,13 @@ function AssistantContent() {
           placeholder="Instructions supplémentaires ou description de poste cible..."
           value={instructions}
           onChange={(e) => setInstructions(e.target.value)}
-          className="w-full rounded-xl border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm dark:border-slate-700"
+          className="field"
         />
 
         <button
           type="submit"
           disabled={busy || !targetId}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="btn-primary"
         >
           <Sparkles className="h-4 w-4" />
           {busy ? t.common.loading : 'Générer une proposition IA'}
@@ -207,7 +202,7 @@ function AssistantContent() {
           analyses.map((a) => (
             <div
               key={a.id}
-              className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+              className="space-y-3 card p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="text-sm font-semibold">

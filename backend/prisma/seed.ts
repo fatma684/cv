@@ -56,6 +56,9 @@ async function main() {
       nameDe: 'Belgien',
       nameAr: 'بلجيكا',
     },
+    { code: 'TN', nameFr: 'Tunisie', nameEn: 'Tunisia', nameDe: 'Tunesien', nameAr: 'تونس' },
+    { code: 'MA', nameFr: 'Maroc', nameEn: 'Morocco', nameDe: 'Marokko', nameAr: 'المغرب' },
+    { code: 'DZ', nameFr: 'Algérie', nameEn: 'Algeria', nameDe: 'Algerien', nameAr: 'الجزائر' },
     {
       code: 'ES',
       nameFr: 'Espagne',
@@ -168,6 +171,53 @@ async function main() {
         },
       },
     });
+  }
+
+  // Demo accounts for each role (never in production unless SEED_DEMO_USERS=true)
+  if (process.env.NODE_ENV !== 'production' || process.env.SEED_DEMO_USERS === 'true') {
+    const demo = async (email: string, role: Role, firstName: string, lastName: string, extra: Record<string, unknown> = {}) => {
+      const passwordHash = await bcrypt.hash(process.env.SEED_DEMO_PASSWORD || 'DemoCareer2026!', 12);
+      return prisma.user.upsert({
+        where: { email },
+        update: {},
+        create: {
+          email, passwordHash, role,
+          profile: { create: { firstName, lastName, preferredLocale: 'fr', ...extra } },
+          subscription: { create: { plan: SubscriptionPlan.FREE, monthlyAiQuota: 30 } },
+        },
+      });
+    };
+    await demo('employer@careerpilot.local', Role.EMPLOYER, 'Leila', 'Hammami', { organization: 'Atlas Logistics' });
+    await demo('university@careerpilot.local', Role.UNIVERSITY, 'Career', 'Office', { organization: 'ISET Sfax', universityCode: 'ISET-SFAX' });
+    const candidate = await demo('candidate@careerpilot.local', Role.USER, 'Amina', 'Ben Salah', {
+      targetField: 'Computer science', universityCode: 'ISET-SFAX', shareWithSchool: true, currentCountry: 'TN',
+    });
+    if (!(await prisma.cV.findFirst({ where: { userId: candidate.id } }))) {
+      const cv = await prisma.cV.create({
+        data: {
+          userId: candidate.id,
+          title: 'Backend CV (FR)',
+          languageCode: 'fr',
+          targetRole: 'Backend developer',
+          currentData: {
+            personalInfo: { fullName: 'Amina Ben Salah', email: 'candidate@careerpilot.local', location: 'Sfax' },
+            summary: 'Développeuse backend : API REST avec Node.js et PostgreSQL.',
+            experiences: [{ title: 'Stagiaire backend', company: 'Medina Soft', startDate: '2025-06', endDate: '2025-09', description: 'Développement des endpoints REST du module réservations. Tests unitaires.' }],
+            education: [{ degree: 'Licence en informatique', institution: 'ISET Sfax', startDate: '2022', endDate: '2025' }],
+            skills: ['Node.js', 'PostgreSQL', 'REST', 'Git', 'Docker'],
+            languages: [],
+            certifications: [],
+          },
+        },
+      });
+      await prisma.jobPreference.create({
+        data: {
+          userId: candidate.id, opportunityTypes: ['JOB', 'INTERNSHIP'], countryCode: 'TN', cities: ['Sfax', 'Tunis'],
+          professionalField: 'Backend developer', keywords: ['Backend', 'Node.js'], remoteOk: true, cvId: cv.id,
+          alertChannel: 'NONE', aiConsent: true, consentAt: new Date(), visibleToEmployers: true,
+        },
+      });
+    }
   }
 
   console.log('[seed] Seeding completed.');

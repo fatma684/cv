@@ -18,12 +18,15 @@ export interface UserProfile {
   targetField?: string | null;
   bio?: string | null;
   preferredLocale: string;
+  organization?: string | null;
+  universityCode?: string | null;
+  shareWithSchool?: boolean;
 }
 
 export interface AuthUser {
   id: string;
   email: string;
-  role: 'USER' | 'ADMIN';
+  role: 'USER' | 'ADMIN' | 'EMPLOYER' | 'UNIVERSITY';
   isActive: boolean;
   profile?: UserProfile | null;
   subscription?: {
@@ -44,6 +47,8 @@ interface AuthContextValue {
     firstName: string;
     lastName: string;
     preferredLocale?: string;
+    accountType?: 'candidate' | 'employer' | 'university';
+    organization?: string;
   }) => Promise<void>;
   logout: () => Promise<void>;
 }
@@ -102,6 +107,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     firstName: string;
     lastName: string;
     preferredLocale?: string;
+    accountType?: 'candidate' | 'employer' | 'university';
+    organization?: string;
   }) => {
     const res = await apiFetch<{
       user: AuthUser;

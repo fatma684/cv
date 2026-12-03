@@ -14,6 +14,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Response } from 'express';
 import { AuthenticatedUser, CurrentUser } from '../auth/decorators/auth.decorators';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { sendDocument } from '../common/documents/download';
 import { CoverLettersService } from './cover-letters.service';
 import {
   CreateCoverLetterDto,
@@ -78,10 +79,19 @@ export class CoverLettersController {
     @Param('id', ParseUUIDPipe) id: string,
     @Res() res: Response,
   ) {
-    const { buffer, filename } = await this.coverLettersService.exportPdf(user.id, id);
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-    res.send(buffer);
+    const { buffer, title } = await this.coverLettersService.exportDocument(user.id, id, 'pdf');
+    sendDocument(res, buffer, title, 'pdf');
+  }
+
+  @Get(':id/export-docx')
+  @ApiOperation({ summary: 'Export cover letter as Word (.docx)' })
+  async exportDocx(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Res() res: Response,
+  ) {
+    const { buffer, title } = await this.coverLettersService.exportDocument(user.id, id, 'docx');
+    sendDocument(res, buffer, title, 'docx');
   }
 
   @Delete(':id')

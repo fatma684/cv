@@ -125,7 +125,8 @@ export class CoverLettersService {
     });
   }
 
-  async exportPdf(userId: string, id: string) {
+  /** Builds the letter file in the requested format; the title is returned for the download name. */
+  async exportDocument(userId: string, id: string, format: 'pdf' | 'docx') {
     const [letter, user] = await Promise.all([
       this.findOne(userId, id),
       this.prisma.user.findUnique({
@@ -138,17 +139,18 @@ export class CoverLettersService {
       ? `${user.profile.firstName} ${user.profile.lastName}`
       : user?.email || 'Candidat';
 
-    const buffer = await this.pdfService.generatePdf({
+    const params = {
       title: letter.title,
       senderName,
       senderEmail: user?.email || '',
       recipientCompany: letter.recipientCompany,
       recipientRole: letter.recipientRole,
       content: letter.content,
-    });
-
-    const safeName = letter.title.replace(/[^a-zA-Z0-9_-]/g, '_') || 'cover_letter';
-    return { buffer, filename: `${safeName}.pdf` };
+      languageCode: letter.languageCode,
+    };
+    const buffer =
+      format === 'docx' ? await this.pdfService.generateDocx(params) : await this.pdfService.generatePdf(params);
+    return { buffer, title: letter.title || 'cover_letter' };
   }
 
   async remove(userId: string, id: string) {

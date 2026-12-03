@@ -11,35 +11,12 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react';
-import { API_BASE, ApiError, apiFetch, getStoredToken } from '@/lib/api-client';
+import { ApiError, apiFetch, downloadFile } from '@/lib/api-client';
+import { CvCorrectionsPanel } from '@/components/cvs/cv-corrections';
+import { CvPreview } from '@/components/cvs/cv-preview';
+import { KeywordsPanel } from '@/components/jobs/keywords-panel';
+import { CvCorrections, CvData } from '@/lib/cv';
 import { useI18n } from '@/providers/i18n-provider';
-
-interface CvData {
-  personalInfo: {
-    fullName: string;
-    email: string;
-    phone?: string;
-    location?: string;
-    linkedin?: string;
-  };
-  summary: string;
-  experiences: Array<{
-    title: string;
-    company: string;
-    startDate: string;
-    endDate?: string;
-    description: string;
-  }>;
-  education: Array<{
-    degree: string;
-    institution: string;
-    startDate: string;
-    endDate?: string;
-  }>;
-  skills: string[];
-  languages: Array<{ name: string; level: string }>;
-  certifications: string[];
-}
 
 interface CvRecord {
   id: string;
@@ -80,8 +57,13 @@ export default function CvDetailPage() {
   const [report, setReport] = useState<AnalysisReport | null>(null);
   const [statusMsg, setStatusMsg] = useState('');
   const [error, setError] = useState('');
+  const [corrections, setCorrections] = useState<CvCorrections | null>(null);
+  const [corrError, setCorrError] = useState('');
 
   const load = useCallback(() => {
+    apiFetch<CvCorrections>(`/cvs/${id}/corrections`)
+      .then((c) => { setCorrections(c); setCorrError(''); })
+      .catch((err) => setCorrError(err.message));
     apiFetch<CvRecord>(`/cvs/${id}`)
       .then((res) => {
         setCv(res);
@@ -129,6 +111,22 @@ export default function CvDetailPage() {
     }
   };
 
+  const applyFix = async (next: CvData, note: string) => {
+    setData(next);
+    setError('');
+    try {
+      await apiFetch(`/cvs/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ title, targetRole, languageCode, currentData: next, createVersion: true, summaryNote: note }),
+      });
+      setStatusMsg(note);
+      load();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : String(err));
+      throw err;
+    }
+  };
+
   const handleAnalyze = async () => {
     const res = await apiFetch<AnalysisReport>(`/cvs/${id}/analyze`, {
       method: 'POST',
@@ -144,21 +142,8 @@ export default function CvDetailPage() {
     load();
   };
 
-  const handleExportPdf = async () => {
-    const token = getStoredToken();
-    const res = await fetch(`${API_BASE}/cvs/${id}/export-pdf`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-      credentials: 'include',
-    });
-    if (!res.ok) return;
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${title.replace(/[^a-zA-Z0-9_-]/g, '_') || 'cv'}.pdf`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const handleExport = (ext: 'pdf' | 'docx') =>
+    downloadFile(`/cvs/${id}/export-${ext}`, title || 'cv', ext).catch((e) => setError(e instanceof ApiError ? e.message : String(e)));
 
   if (!cv || !data) {
     return <div className="text-sm text-slate-500">{t.common.loading}</div>;
@@ -168,7 +153,7 @@ export default function CvDetailPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{cv.title}</h1>
+          <h1 className="text-2xl sm:text-[32px]">{cv.title}</h1>
           <p className="text-xs text-slate-500">
             Qualité : {cv.qualityScore ?? 0}% • ATS : {cv.atsScore ?? 0}%
           </p>
@@ -176,16 +161,15 @@ export default function CvDetailPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             href={`/assistant?targetType=CV&targetId=${id}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            className="btn-primary"
           >
             <Bot className="h-4 w-4" /> Corriger / Traduire avec IA
           </Link>
-          <button
-            type="button"
-            onClick={handleExportPdf}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
-          >
-            <Download className="h-4 w-4" /> {t.common.exportPdf}
+          <button type="button" onClick={() => handleExport('pdf')} className="btn-secondary">
+            <Download className="h-4 w-4" aria-hidden /> {t.common.exportPdf}
+          </button>
+          <button type="button" onClick={() => handleExport('docx')} className="btn-secondary">
+            <Download className="h-4 w-4" aria-hidden /> {t.common.exportWord}
           </button>
         </div>
       </div>
@@ -198,8 +182,10 @@ export default function CvDetailPage() {
       {error && <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</div>}
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <form onSubmit={handleSave} className="space-y-6 lg:col-span-2">
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-6 lg:col-span-2">
+        <CvCorrectionsPanel cvId={id} data={data} corrections={corrections} error={corrError} onApply={applyFix} />
+        <form onSubmit={handleSave} className="space-y-6">
+          <div className="space-y-4 card p-6">
             <h2 className="font-semibold">Métadonnées & Coordonnées</h2>
             <div className="grid gap-3 sm:grid-cols-3">
               <input
@@ -207,19 +193,19 @@ export default function CvDetailPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Titre du CV"
-                className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+                className="field"
               />
               <input
                 type="text"
                 value={targetRole}
                 onChange={(e) => setTargetRole(e.target.value)}
                 placeholder="Poste ciblé"
-                className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+                className="field"
               />
               <select
                 value={languageCode}
                 onChange={(e) => setLanguageCode(e.target.value)}
-                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="field"
               >
                 <option value="fr">Français</option>
                 <option value="de">Deutsch</option>
@@ -238,7 +224,7 @@ export default function CvDetailPage() {
                     personalInfo: { ...data.personalInfo, fullName: e.target.value },
                   })
                 }
-                className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+                className="field"
               />
               <input
                 type="email"
@@ -250,7 +236,7 @@ export default function CvDetailPage() {
                     personalInfo: { ...data.personalInfo, email: e.target.value },
                   })
                 }
-                className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+                className="field"
               />
               <input
                 type="text"
@@ -262,7 +248,7 @@ export default function CvDetailPage() {
                     personalInfo: { ...data.personalInfo, phone: e.target.value },
                   })
                 }
-                className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+                className="field"
               />
               <input
                 type="text"
@@ -274,23 +260,25 @@ export default function CvDetailPage() {
                     personalInfo: { ...data.personalInfo, location: e.target.value },
                   })
                 }
-                className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+                className="field"
               />
             </div>
             <textarea
+              id="cv-summary"
               rows={3}
               placeholder="Résumé professionnel"
               value={data.summary}
               onChange={(e) => setData({ ...data, summary: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
           </div>
 
           {/* Experiences */}
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="space-y-4 card p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">Expériences</h2>
               <button
+                id="cv-add-experience"
                 type="button"
                 onClick={() =>
                   setData({
@@ -369,6 +357,7 @@ export default function CvDetailPage() {
                   />
                 </div>
                 <textarea
+                  id={`exp-desc-${idx}`}
                   rows={2}
                   placeholder="Réalisations et impact chiffré"
                   value={exp.description}
@@ -384,9 +373,10 @@ export default function CvDetailPage() {
           </div>
 
           {/* Skills & Languages */}
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="space-y-4 card p-6">
             <h2 className="font-semibold">Compétences & Langues</h2>
             <input
+              id="cv-skills"
               type="text"
               placeholder="Compétences séparées par des virgules (Docker, Python, Soins infirmiers...)"
               value={data.skills.join(', ')}
@@ -399,7 +389,7 @@ export default function CvDetailPage() {
                     .filter(Boolean),
                 })
               }
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
             <input
               type="text"
@@ -418,20 +408,22 @@ export default function CvDetailPage() {
                     }),
                 })
               }
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
             <button
               type="submit"
-              className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+              className="btn-primary"
             >
               {t.common.save}
             </button>
           </div>
         </form>
+        </div>
 
-        {/* Right Panel: ATS Analyzer & Versions */}
+        {/* Right Panel: live preview with corrections, ATS Analyzer & Versions */}
         <div className="space-y-6">
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <CvPreview data={data} languageCode={languageCode} mistakes={corrections?.mistakes ?? []} />
+          <div className="space-y-4 card p-6">
             <h2 className="flex items-center gap-2 font-semibold">
               <Sparkles className="h-4 w-4 text-brand-600" /> Analyse Structure & ATS
             </h2>
@@ -477,10 +469,10 @@ export default function CvDetailPage() {
                 )}
                 {report.missingKeywords.length > 0 && (
                   <div>
-                    <div className="font-semibold text-indigo-600">Mots-clés manquants :</div>
+                    <div className="font-semibold text-brand-600">Mots-clés manquants :</div>
                     <div className="mt-1 flex flex-wrap gap-1">
                       {report.missingKeywords.map((kw) => (
-                        <span key={kw} className="rounded bg-indigo-50 px-2 py-0.5 text-indigo-700">
+                        <span key={kw} className="rounded bg-brand-50 px-2 py-0.5 text-brand-700">
                           {kw}
                         </span>
                       ))}
@@ -491,7 +483,12 @@ export default function CvDetailPage() {
             )}
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <KeywordsPanel
+            skills={data.skills}
+            onAdd={(skill) => setData({ ...data, skills: [...data.skills, skill] })}
+          />
+
+          <div className="space-y-3 card p-6">
             <h2 className="flex items-center gap-2 font-semibold">
               <History className="h-4 w-4 text-slate-500" /> Versions ({cv.versions.length})
             </h2>

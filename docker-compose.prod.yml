@@ -24,3 +24,11 @@ services:
     environment:
       NODE_ENV: production
     volumes: []
+
+  n8n:
+    restart: always
+    # Editor only reachable from the host; put it behind your reverse proxy + auth if exposed.
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    environment:
+      N8N_SECURE_COOKIE: "true"

@@ -6,7 +6,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: path.join(__dirname),
   webpack: (config) => {
-    config.resolve.modules = [path.resolve(__dirname, 'node_modules')];
+    // Prefer this app's node_modules, but keep normal nested lookup: without 'node_modules' webpack
+    // resolves next's own nested deps (e.g. @opentelemetry/api) to the wrong top-level copy and crashes.
+    config.resolve.modules = [path.resolve(__dirname, 'node_modules'), 'node_modules'];
     return config;
   },
 };

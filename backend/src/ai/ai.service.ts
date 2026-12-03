@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ForbiddenException,
   Injectable,
   NotFoundException,
   ServiceUnavailableException,
@@ -14,6 +13,7 @@ import {
   Prisma,
 } from '@prisma/client';
 import OpenAI from 'openai';
+import { BillingService } from '../billing/billing.service';
 import { AppLoggerService } from '../common/logger/app-logger.service';
 import { CvAnalyzerService } from '../cvs/cv-analyzer.service';
 import { CvContentData } from '../cvs/cv.types';
@@ -30,6 +30,7 @@ export class AiService {
     private readonly prisma: PrismaService,
     private readonly cvAnalyzer: CvAnalyzerService,
     private readonly logger: AppLoggerService,
+    private readonly billing: BillingService,
   ) {
     const apiKey = this.config.get<string>('OPENAI_API_KEY', '').trim();
     this.openai = apiKey ? new OpenAI({ apiKey }) : null;
@@ -42,21 +43,6 @@ export class AiService {
       orderBy: { createdAt: 'desc' },
       take: 30,
     });
-  }
-
-  private async checkAndConsumeQuota(userId: string) {
-    const sub = await this.prisma.subscription.findUnique({ where: { userId } });
-    if (sub && sub.monthlyAiUsed >= sub.monthlyAiQuota) {
-      throw new ForbiddenException(
-        'Monthly AI assistant quota exceeded for your current plan',
-      );
-    }
-    if (sub) {
-      await this.prisma.subscription.update({
-        where: { userId },
-        data: { monthlyAiUsed: { increment: 1 } },
-      });
-    }
   }
 
   private async runStructuredCompletion(
@@ -97,7 +83,7 @@ export class AiService {
   }
 
   async propose(userId: string, dto: ProposeAiActionDto) {
-    await this.checkAndConsumeQuota(userId);
+    await this.billing.consumeAiCredit(userId);
 
     let inputSnapshot: Record<string, unknown> = {};
     let systemPrompt = '';

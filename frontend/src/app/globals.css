@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --surface: #f8fafc;
+  --surface: #fbfaf7;
   --surface-card: #ffffff;
-  --text-main: #0f172a;
+  --text-main: #0e1726;
 }
 
 .dark {
@@ -18,4 +18,37 @@ body {
   background-color: var(--surface);
   color: var(--text-main);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Arabic needs a font with Arabic glyphs; Geist has none. */
+html[lang='ar'] body {
+  font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
+}
+
+@layer base {
+  /* design: every page title in the display face */
+  h1 {
+    @apply font-display font-extrabold tracking-tight;
+  }
+  html[lang='ar'] h1 {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-slate-300 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800;
+  }
+  .field {
+    @apply w-full rounded-[10px] border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-200 dark:border-slate-700 dark:bg-slate-800;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300;
+  }
 }

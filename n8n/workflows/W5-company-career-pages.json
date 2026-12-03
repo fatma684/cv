@@ -1,0 +1,75 @@
+{
+  "id": "careerpilotW5cmp",
+  "name": "CareerPilot – W5 Company career pages",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 5,17 * * *"
+            }
+          ]
+        }
+      },
+      "id": "7e6cb0c3-05d9-5a5f-a5f0-c3f94d3e203c",
+      "name": "Twice a day",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CAREER_API_URL }}/automation/company-scan",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "95f1cec1-2556-524b-93ae-4c0765746214",
+      "name": "Scan company boards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 60000,
+      "notes": "The backend fetches Greenhouse/Lever/Ashby boards, dedupes, closes vanished postings, re-runs matching and logs the run itself. Manage boards in Admin > Automation."
+    }
+  ],
+  "connections": {
+    "Twice a day": {
+      "main": [
+        [
+          {
+            "node": "Scan company boards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

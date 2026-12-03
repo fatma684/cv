@@ -11,7 +11,26 @@
     "admin": "Administration",
     "logout": "Abmelden",
     "login": "Anmelden",
-    "register": "Konto erstellen"
+    "register": "Konto erstellen",
+    "jobs": "Passende Jobs",
+    "groupFind": "Finden",
+    "groupApply": "Bewerben",
+    "groupGrow": "Wachsen",
+    "groupAccount": "Konto",
+    "aiUses": "KI-Nutzungen",
+    "plan": "Tarif",
+    "autopilot": "Autopilot",
+    "inbox": "Posteingang",
+    "learning": "Skill-Plan",
+    "interview": "Interview-Vorbereitung",
+    "billing": "Tarif & Zahlungen",
+    "postings": "Stellenanzeigen",
+    "cohort": "Verbleib des Jahrgangs",
+    "groupHiring": "Recruiting",
+    "groupSchool": "Career Service",
+    "groupOps": "Betrieb",
+    "notifications": "Benachrichtigungen",
+    "noNotifications": "Nichts wartet auf dich."
   },
   "dashboard": {
     "welcome": "Willkommen",
@@ -50,6 +69,565 @@
     "loading": "Wird geladen...",
     "search": "Suchen...",
     "confirmApply": "Bestätigen & Anwenden",
-    "reject": "Ablehnen"
+    "reject": "Ablehnen",
+    "exportWord": "Word exportieren"
+  },
+  "landing": {
+    "badge": "Jobs · Ausbildung · Praktika im Ausland",
+    "title": "Lebenslauf hochladen. Passende Stellen bekommen — und genau sehen, was fehlt.",
+    "subtitle": "CareerPilot durchsucht täglich offizielle Jobbörsen, bewertet jedes Angebot anhand deines Lebenslaufs und zeigt dir, welche Unterlagen, Kenntnisse und Korrekturen du vor der Bewerbung brauchst.",
+    "ctaPrimary": "Meine Treffer finden",
+    "ctaSecondary": "So funktioniert es",
+    "note": "Kostenlos · Keine Kreditkarte · Dein Lebenslauf wird nur mit deiner Zustimmung analysiert",
+    "bestMatch": "Dein bester Treffer heute",
+    "updated": "vor 2 Std. aktualisiert",
+    "demoTitle": "Ausbildung Mechatroniker",
+    "demoMeta": "Example GmbH · Stuttgart · Sept. 2027",
+    "demoFit1": "Deutsch B1 gefordert — hast du",
+    "demoFit2": "Technisches Abitur passt",
+    "demoMiss1": "Fehlt: beglaubigte Übersetzung des Zeugnisses",
+    "demoMiss2": "„SPS“ im Lebenslauf ergänzen",
+    "fixApply": "Korrigieren & bewerben",
+    "howTitle": "So funktioniert es",
+    "stepLabel": "SCHRITT",
+    "steps": [
+      {
+        "title": "Ziel angeben",
+        "text": "Job, Ausbildung oder Praktikum. Land, Stadt, Fachrichtung — 2 Minuten."
+      },
+      {
+        "title": "Lebenslauf hochladen oder erstellen",
+        "text": "Wir bewerten Qualität und ATS und suchen für dich in offiziellen Jobbörsen."
+      },
+      {
+        "title": "Treffer + To-do-Liste erhalten",
+        "text": "Jeder Treffer zeigt, warum du passt und was fehlt."
+      },
+      {
+        "title": "Mit fertiger Mappe bewerben",
+        "text": "Ein Klick erstellt die Checkliste. Wir erinnern dich vor Fristen."
+      }
+    ],
+    "features": [
+      {
+        "title": "Tägliche Job-Alerts",
+        "text": "Per E-Mail oder Telegram. Nur Angebote, die wirklich passen."
+      },
+      {
+        "title": "Checklisten pro Land",
+        "text": "Deutschland → Ausbildung: alle Unterlagen mit Status und Upload."
+      },
+      {
+        "title": "KI unter deiner Kontrolle",
+        "text": "Jede KI-Änderung ist ein Vorschlag. Nichts wird ohne Bestätigung gespeichert."
+      }
+    ],
+    "privacy": "Datenschutz (DSGVO)"
+  },
+  "onboarding": {
+    "stepOf": "Schritt {n} von 4",
+    "back": "Zurück",
+    "continue": "Weiter",
+    "finish": "Jobs finden",
+    "saving": "Treffer werden gesucht…",
+    "skip": "Später",
+    "q1Title": "Was suchst du?",
+    "q1Sub": "Mehrfachauswahl möglich. So wissen wir, wo wir suchen.",
+    "types": {
+      "JOB": {
+        "label": "Job",
+        "desc": "Voll- oder Teilzeitstelle"
+      },
+      "AUSBILDUNG": {
+        "label": "Ausbildung",
+        "desc": "Bezahlte Berufsausbildung, 2–3,5 Jahre"
+      },
+      "INTERNSHIP": {
+        "label": "Praktikum",
+        "desc": "2–12 Monate"
+      }
+    },
+    "q2Title": "Wohin möchtest du?",
+    "country": "Land",
+    "countryNote": "Die automatische Suche deckt derzeit Deutschland ab. Andere Länder: Angebote von Partnern.",
+    "cities": "Städte (optional)",
+    "citiesHint": "Mit Kommas trennen. Leer = ganzes Land.",
+    "remote": "Auch Remote-Angebote",
+    "q3Title": "Deine Fachrichtung",
+    "field": "Fachrichtung",
+    "fieldHint": "z. B. Mechatronik, Pflege, IT, Hotellerie",
+    "keywords": "Gesuchte Berufe",
+    "keywordsHint": "Mit Kommas trennen, in der Landessprache (z. B. Mechatroniker, Elektroniker).",
+    "q4Title": "Lebenslauf und Alerts",
+    "cv": "Lebenslauf für die Suche",
+    "cvNone": "Du hast noch keinen Lebenslauf.",
+    "createCv": "Lebenslauf erstellen oder importieren",
+    "alerts": "Job-Alerts",
+    "email": "E-Mail",
+    "telegram": "Telegram",
+    "none": "Keine Alerts",
+    "daily": "Täglich",
+    "weekly": "Wöchentlich",
+    "telegramId": "Telegram-Chat-ID",
+    "telegramHint": "Sende /start an unseren Bot und füge die Chat-ID aus der Antwort ein.",
+    "consent": "Ich bin einverstanden, dass mein Lebenslauf (auch per KI) analysiert und mit Stellenangeboten verglichen wird. Ich kann das jederzeit im Profil widerrufen.",
+    "consentRequired": "Ohne deine Zustimmung können wir keine Treffer finden.",
+    "pickOne": "Wähle mindestens eine Option.",
+    "fieldRequired": "Gib deine Fachrichtung an."
+  },
+  "jobs": {
+    "title": "Passende Jobs",
+    "subtitle": "Von unserer täglichen Suche gefunden und mit deinem Lebenslauf bewertet.",
+    "scanNow": "Jetzt neu suchen",
+    "scanning": "Suche läuft…",
+    "scanDone": "{n} neue Treffer",
+    "tabs": {
+      "NEW": "Neu",
+      "SAVED": "Gemerkt",
+      "APPLIED": "Beworben",
+      "DISMISSED": "Aussortiert"
+    },
+    "allTypes": "Alle Arten",
+    "type": "Art",
+    "minScore": "Mindestwert",
+    "empty": "Noch nichts hier.",
+    "emptyNew": "Gerade keine neuen Treffer. Neue Angebote kommen alle 6 Stunden — oder ergänze Schlüsselwörter im Lebenslauf.",
+    "setupTitle": "Job-Suche aktivieren",
+    "setupText": "Beantworte 4 kurze Fragen und wir finden Jobs, Ausbildungsplätze und Praktika, die zu deinem Lebenslauf passen.",
+    "setup": "In 2 Minuten einrichten",
+    "view": "Ansehen",
+    "save": "Merken",
+    "saved": "Gemerkt",
+    "dismiss": "Kein Interesse",
+    "restore": "Wiederherstellen",
+    "match": "Treffer",
+    "missingCount": "{n} zu erledigen",
+    "allGood": "Nichts fehlt",
+    "back": "Alle Treffer",
+    "openOffer": "Originalangebot öffnen",
+    "deadline": "Frist",
+    "starts": "Beginn",
+    "posted": "Veröffentlicht",
+    "whyFit": "Warum du passt",
+    "whatsMissing": "Was fehlt",
+    "documents": "Unterlagen",
+    "skills": "Kenntnisse & Lebenslauf",
+    "bestPractices": "Tipps für dieses Angebot",
+    "noneMissing": "Nichts fehlt — du kannst dich bewerben.",
+    "noReasons": "Teilweise passend: lies die Details im Angebot.",
+    "improveCv": "Lebenslauf für diese Stelle verbessern",
+    "coverLetter": "Anschreiben verfassen",
+    "startApplication": "Bewerbung starten",
+    "openFolder": "Bewerbungsmappe öffnen",
+    "applying": "Mappe wird erstellt…",
+    "aiPending": "KI-Vorschlag bereit. Nichts wird ohne deine Bestätigung gespeichert.",
+    "review": "Änderungen ansehen",
+    "addToCv": "Zum Lebenslauf",
+    "source": "Quelle",
+    "topThisWeek": "Top-Treffer",
+    "seeAll": "Alle Treffer ansehen",
+    "missingForBest": "Was für deinen besten Treffer fehlt",
+    "newMatches": "Neue Treffer",
+    "keywordsTitle": "Gefragte Schlüsselwörter",
+    "keywordsHint": "Aus deinen Treffern. Füge nur hinzu, was auf dich zutrifft.",
+    "inOffers": "in {n} Angeboten",
+    "add": "Hinzufügen",
+    "preferencesTitle": "Suchprofil",
+    "preferencesHint": "Wird für die tägliche Suche genutzt. Speichern startet eine neue Suche.",
+    "privacyTitle": "Datenschutz",
+    "consentLabel": "Analyse meines Lebenslaufs und Abgleich mit Angeboten erlauben",
+    "consentOff": "Suche pausiert. Dein Lebenslauf wird nicht mehr analysiert oder abgeglichen.",
+    "deleteMatches": "Alle meine Treffer löschen",
+    "deleteConfirm": "Alle Treffer löschen (Bewerbungen bleiben erhalten)?",
+    "deleted": "Treffer gelöscht.",
+    "savedOk": "Suchprofil gespeichert.",
+    "requestedByOffer": "Vom Angebot gefordert",
+    "requiredByCountry": "Für dieses Land erforderlich",
+    "remote": "Remote",
+    "closed": "Nicht mehr ausgeschrieben",
+    "via": "Quelle: {n}"
+  },
+  "automation": {
+    "title": "Automatisierung",
+    "users": "Nutzer",
+    "offersToday": "Abgerufene Angebote (24 Std.)",
+    "matchesToday": "Neue Treffer (24 Std.)",
+    "failed": "Fehlgeschlagen (24 Std.)",
+    "consenting": "Nutzer mit aktiver Suche",
+    "runs": "n8n-Workflow-Läufe",
+    "workflow": "Workflow",
+    "status": "Status",
+    "when": "Wann",
+    "message": "Details",
+    "sources": "Angebote nach Quelle",
+    "empty": "Noch keine Läufe. Importiere die Workflows aus n8n/workflows in n8n und aktiviere sie.",
+    "openN8n": "n8n öffnen",
+    "boardsTitle": "Karriereseiten von Unternehmen",
+    "boardsText": "Unternehmen, deren öffentliche Greenhouse-, Lever- oder Ashby-Jobbörsen zweimal täglich gescannt werden.",
+    "provider": "ATS",
+    "slug": "Board-Kennung",
+    "slugHint": "Aus der URL der Karriereseite, z. B. boards.greenhouse.io/gitlab → gitlab",
+    "company": "Firmenname",
+    "add": "Hinzufügen",
+    "adding": "Wird geprüft…",
+    "scanNow": "Jetzt scannen",
+    "scanning": "Scan läuft…",
+    "active": "Aktiv",
+    "lastScan": "Letzter Scan",
+    "postings": "Stellen",
+    "remove": "Entfernen",
+    "removeConfirm": "Diesem Unternehmen nicht mehr folgen? Offene Stellen werden als nicht mehr ausgeschrieben markiert.",
+    "noBoards": "Noch keine Unternehmen. Füge oben eines hinzu.",
+    "never": "Nie",
+    "scanResult": "{n} Stellen aktualisiert"
+  },
+  "account": {
+    "planTitle": "Tarif & Nutzung",
+    "plan": "Aktueller Tarif",
+    "aiUsage": "KI-Generierungen diesen Monat",
+    "resetsOn": "Zurückgesetzt am {date}",
+    "plansSoon": "Bezahltarife sind noch nicht buchbar. Die Preise unten sind geplant.",
+    "perMonth": "TND / Monat",
+    "aiPerMonth": "{n} KI-Generierungen / Monat",
+    "dataTitle": "Deine Daten",
+    "dataText": "Lade alles herunter, was wir über dich speichern, oder lösche dein Konto endgültig.",
+    "export": "Meine Daten herunterladen (JSON)",
+    "exporting": "Wird vorbereitet…",
+    "deleteTitle": "Konto löschen",
+    "deleteText": "Dein Profil, Lebensläufe, Anschreiben, Bewerbungsmappen, Dateien und Job-Matches werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.",
+    "password": "Aktuelles Passwort",
+    "typeDelete": "Zur Bestätigung DELETE eingeben",
+    "deleteBtn": "Konto endgültig löschen",
+    "deleting": "Wird gelöscht…",
+    "planNames": {
+      "FREE": "Kostenlos",
+      "STUDENT": "Student",
+      "PRO": "Professional",
+      "AUTOPILOT": "Career Autopilot",
+      "ENTERPRISE": "Enterprise"
+    },
+    "payWithKonnect": "Sicher bezahlen per Karte, e-DINAR oder Konnect-Wallet. Bezahltarife verlängern sich nicht automatisch.",
+    "buyMonth": "{n} TND / Monat",
+    "buyYear": "{n} TND / Jahr",
+    "redirecting": "Weiterleitung…",
+    "paidUntil": "bezahlt bis {date}",
+    "paymentsTitle": "Zahlungen",
+    "periods": {
+      "MONTHLY": "1 Monat",
+      "YEARLY": "1 Jahr"
+    },
+    "paymentStatus": {
+      "PENDING": "Ausstehend",
+      "COMPLETED": "Bezahlt",
+      "FAILED": "Fehlgeschlagen"
+    },
+    "paymentResult": {
+      "completed": "Zahlung bestätigt. Dein Tarif ist aktiv.",
+      "pending": "Zahlung noch nicht bestätigt. Falls du bezahlt hast, lade in einer Minute neu.",
+      "failed": "Die Zahlung konnte nicht verifiziert werden. Es wurde kein Tarif berechnet.",
+      "error": "Zahlung konnte nicht geprüft werden. Falls du belastet wurdest, kontaktiere den Support."
+    }
+  },
+  "cvFix": {
+    "subtitle": "Links bearbeiten, rechts den Lebenslauf sehen. Rote Kreise zeigen, was zu korrigieren ist — sie erscheinen nie im Download.",
+    "title": "Korrektur",
+    "intro": "Wir lesen deinen Lebenslauf wie die Software der Personaler. Jeder Fehler ist rot eingekreist.",
+    "score": "Lebenslauf-Score",
+    "left": "{n} Fehler zu korrigieren",
+    "leftOne": "1 Fehler zu korrigieren",
+    "ready": "Keine Fehler mehr. Dein Lebenslauf ist bereit.",
+    "mistake": "Fehler {n}",
+    "fix": "Korrigieren",
+    "showMe": "Zeigen",
+    "askAi": "Mit KI verbessern",
+    "fixed": "Korrigiert",
+    "saving": "Speichern…",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "preview": "Dein Lebenslauf",
+    "linkLabel": "GitHub-, LinkedIn- oder Portfolio-Link",
+    "phoneLabel": "Telefonnummer",
+    "langName": "Sprache",
+    "langLevel": "Niveau",
+    "degree": "Abschluss",
+    "institution": "Schule oder Hochschule",
+    "year": "Jahr",
+    "loadError": "Korrekturen konnten nicht geladen werden.",
+    "m": {
+      "no-link": {
+        "t": "kein GitHub- oder LinkedIn-Link",
+        "why": "Personaler öffnen dein Profil, bevor sie anrufen.",
+        "note": "Kein Link: das wird zuerst gesucht"
+      },
+      "no-phone": {
+        "t": "keine Telefonnummer",
+        "why": "Viele Personaler rufen an, bevor sie schreiben.",
+        "note": "Wie erreicht man dich?"
+      },
+      "short-summary": {
+        "t": "Profil zu kurz",
+        "why": "Schreib 3 Zeilen: was du machst, womit und was du suchst.",
+        "note": "Sag in 3 Zeilen, was du machst"
+      },
+      "no-experience": {
+        "t": "keine Erfahrung",
+        "why": "Füge Praktika, Abschlussprojekt oder Studentenjobs hinzu.",
+        "note": "Praktika und Projekte ergänzen"
+      },
+      "thin-experience": {
+        "t": "Erfahrung zu kurz",
+        "why": "Beschreibe, was du gebaut hast, womit und für wen.",
+        "note": "Zu kurz: was hast du gemacht?"
+      },
+      "no-numbers": {
+        "t": "keine Zahlen in deiner Erfahrung",
+        "why": "Nenne Zahlen: Nutzer, Endpunkte, Kunden, % schneller.",
+        "note": "Keine Zahlen: wie viele? für wen?"
+      },
+      "no-education": {
+        "t": "keine Ausbildung",
+        "why": "Die meisten Angebote verlangen einen Abschluss.",
+        "note": "Wo hast du gelernt?"
+      },
+      "few-skills": {
+        "t": "zu wenige Kenntnisse",
+        "why": "Liste 6 bis 12 Kenntnisse aus Stellenangeboten deines Fachs.",
+        "note": "Mehr Kenntnisse aus Angeboten"
+      },
+      "no-languages": {
+        "t": "kein Abschnitt Sprachen",
+        "why": "Die meisten Angebote fragen nach deinem Sprachniveau.",
+        "note": "Fehlt: deine Sprachen und Niveaus"
+      }
+    }
+  },
+  "notify": {
+    "newMatches": "{n} neue Treffer heute",
+    "approvals": "{n} Bewerbungen warten auf dein Ja",
+    "emails": "{n} Recruiter-E-Mails ansehen",
+    "invitations": "{n} Einladungen von Arbeitgebern",
+    "advising": "Deine Hochschule bietet dir Beratung an",
+    "accepted": "{n} Kandidat:innen haben deine Einladung angenommen",
+    "failedRuns": "{n} Automationen fehlgeschlagen",
+    "pendingPayments": "{n} Zahlungen noch offen"
+  },
+  "authx": {
+    "accountType": "Ich bin",
+    "types": {
+      "candidate": "Bewerber:in",
+      "employer": "Arbeitgeber",
+      "university": "Hochschule"
+    },
+    "organization": "Name des Unternehmens oder der Hochschule"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "subtitle": "Bereitet Bewerbungen nach deinen Regeln vor und stoppt, wenn er unsicher ist. Er verschickt nie etwas für dich.",
+    "on": "Aktiv",
+    "off": "Pausiert",
+    "modeTitle": "Wie viel soll er tun?",
+    "modes": {
+      "SUGGEST": {
+        "title": "Vorschlagen",
+        "text": "Listet nur Angebote, die deine Regeln erfüllen."
+      },
+      "PREPARE": {
+        "title": "Vorbereiten",
+        "text": "Bereitet jede Bewerbung vor und wartet auf dein Ja."
+      },
+      "AUTO_PREPARE": {
+        "title": "Alles vorbereiten",
+        "text": "Legt die Mappe sofort an; abschicken tust du selbst."
+      }
+    },
+    "waiting": "Wartet auf dich · {n}",
+    "empty": "Alles erledigt. Neue Bewerbungen erscheinen hier, sobald ein Angebot deine Regeln erfüllt.",
+    "approve": "Bewerbung vorbereiten",
+    "skip": "Überspringen",
+    "openFolder": "Mappe öffnen",
+    "stopped": "Gestoppt — es fehlt: {list}",
+    "ready": "Bereit zur Vorbereitung",
+    "approved": "Vorbereitet",
+    "skipped": "Übersprungen",
+    "history": "Bereits entschieden",
+    "rules": "Deine Regeln",
+    "minScore": "Mindest-Score",
+    "maxPerDay": "Höchstens pro Tag",
+    "never": "Nie bewerben bei",
+    "neverHint": "Firmennamen, durch Kommas getrennt",
+    "safety": "Stoppt immer bei fehlenden Unterlagen oder geschlossenen Angeboten. Du schickst jede Bewerbung selbst ab und speicherst den Nachweis.",
+    "save": "Regeln speichern",
+    "saved": "Regeln gespeichert."
+  },
+  "inbox": {
+    "title": "Posteingang",
+    "subtitle": "Recruiter-E-Mails, die du weiterleitest an",
+    "copy": "Adresse kopieren",
+    "copied": "Kopiert",
+    "empty": "Noch keine E-Mails. Leite die E-Mail eines Recruiters an deine Adresse weiter, dann erscheint sie hier.",
+    "kinds": {
+      "INTERVIEW": "Interview",
+      "DOCUMENTS": "Unterlagen verlangt",
+      "RECEIVED": "Eingegangen",
+      "REJECTION": "Absage",
+      "OTHER": "Sonstiges"
+    },
+    "understood": "Wir haben verstanden:",
+    "meaning": {
+      "INTERVIEW": "eine Einladung zum Interview — setzt die Bewerbung auf Interview.",
+      "DOCUMENTS": "Unterlagen werden verlangt — werden zur Checkliste hinzugefügt.",
+      "RECEIVED": "deine Bewerbung ist eingegangen — als gesendet markiert, mit dieser E-Mail als Nachweis.",
+      "REJECTION": "eine Absage — schließt die Bewerbung.",
+      "OTHER": "nichts zu ändern."
+    },
+    "apply": "Auf die Bewerbung anwenden",
+    "applied": "Erledigt",
+    "linked": "verknüpft mit „{title}“",
+    "notLinked": "mit keiner Bewerbung verknüpft",
+    "reply": "Antwortvorschlag — wir senden ihn nie für dich",
+    "copyReply": "Antwort kopieren",
+    "select": "Wähle links eine Nachricht."
+  },
+  "learning": {
+    "title": "Skill-Plan",
+    "subtitle": "Erstellt aus deinen {n} aktuellen Treffern.",
+    "gaps": "Lücken, nach Anzahl der Treffer, die sie verlangen",
+    "share": "{n} % deiner Treffer",
+    "empty": "Keine Lücken — oder keine Treffer. Richte zuerst das Matching ein.",
+    "week": "Plan · {skill}",
+    "pick": "Planen",
+    "noneSelected": "Wähle einen Skill für einen Schritt-für-Schritt-Plan."
+  },
+  "interview": {
+    "title": "Interview-Vorbereitung",
+    "subtitle": "Fragen aus dem Angebot und deinem Lebenslauf.",
+    "pick": "Angebot wählen",
+    "noMatch": "Öffne ein Angebot aus deinen Treffern und wähle „Interview vorbereiten“.",
+    "start": "Interview vorbereiten",
+    "types": {
+      "technical": "Fachlich",
+      "behavioural": "Verhalten",
+      "hr": "HR",
+      "language": "Sprache"
+    },
+    "question": "Frage {n} von {m}",
+    "why": "Warum sie das fragen könnten:",
+    "answer": "Deine Antwort",
+    "feedback": "Feedback holen",
+    "next": "Nächste Frage",
+    "fbTitle": "Feedback",
+    "fbEmpty": "Antworte und hol dir Feedback. Wir prüfen Struktur (Situation, Handlung, Ergebnis), Zahlen und Länge.",
+    "length": "{w} Wörter · etwa {s} s gesprochen",
+    "checks": {
+      "situation": "Situation",
+      "action": "Deine Handlung",
+      "result": "Ergebnis",
+      "numbers": "Eine Zahl",
+      "length": "Länge (30 s – 2 min)",
+      "ownership": "Sagt „ich“, nicht nur „wir“"
+    }
+  },
+  "billing": {
+    "title": "Tarif & Zahlungen",
+    "subtitle": "Einmal bezahlt, nie heimlich verlängert."
+  },
+  "sharing": {
+    "title": "Wer mich sehen kann",
+    "visible": "Arbeitgeber können mich finden (nur Score und Skills; mein Name erscheint erst, wenn ich eine Einladung annehme)",
+    "school": "Meinen Fortschritt mit meiner Hochschule teilen",
+    "schoolCode": "Code meiner Hochschule",
+    "saved": "Gespeichert."
+  },
+  "invitations": {
+    "title": "Einladungen von Arbeitgebern",
+    "from": "{company} lädt dich zur Bewerbung ein",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "status": {
+      "PENDING": "Wartet auf dich",
+      "ACCEPTED": "Angenommen",
+      "DECLINED": "Abgelehnt"
+    }
+  },
+  "employer": {
+    "title": "Stellenanzeigen",
+    "subtitle": "Praktika und Jobs zu veröffentlichen ist kostenlos. Sichtbare Kandidat:innen werden für jede Anzeige bewertet.",
+    "new": "Neue Anzeige",
+    "closeForm": "Formular schließen",
+    "fTitle": "Titel",
+    "type": "Art",
+    "country": "Land (2 Buchstaben)",
+    "city": "Stadt",
+    "remote": "Remote möglich",
+    "skills": "Pflicht-Skills",
+    "skillsHint": "Durch Kommas getrennt",
+    "description": "Beschreibung (mindestens 20 Zeichen)",
+    "deadline": "Bewerbungsschluss",
+    "publish": "Anzeige veröffentlichen",
+    "live": "Anzeigen · {n}",
+    "colPosting": "Anzeige",
+    "colStrong": "Starke Treffer",
+    "colInvites": "Einladungen",
+    "colCloses": "Schluss",
+    "shortlist": "Shortlist",
+    "close": "Schließen",
+    "closed": "Geschlossen",
+    "none": "Noch keine Anzeigen.",
+    "back": "Alle Anzeigen",
+    "shortlistTitle": "Shortlist · {title}",
+    "shortlistSub": "Nur Kandidat:innen, die sichtbar sein wollen. Name und Kontakt erscheinen, wenn sie annehmen.",
+    "left": "Verbleibende Einladungen: {n} von 10",
+    "invite": "Zur Bewerbung einladen",
+    "invited": "Eingeladen",
+    "anon": "Kandidat:in",
+    "noCands": "Noch keine sichtbaren Kandidat:innen über 60. Das Matching läuft täglich."
+  },
+  "university": {
+    "title": "Jahrgang · {code}",
+    "subtitle": "Zahlen nur von den {n} Studierenden, die mit ihrer Hochschule teilen.",
+    "all": "Alle Studiengänge",
+    "applied": "Mindestens einmal beworben",
+    "interviews": "Ein Interview erreicht",
+    "offers": "Ein Angebot erhalten",
+    "gaps": "Von Arbeitgebern verlangt, im Jahrgang fehlend",
+    "gapShare": "{n} % der Treffer",
+    "needHelp": "Studierende ohne starken Treffer",
+    "offer": "Beratung anbieten",
+    "offered": "Angeboten",
+    "none": "Noch teilt niemand mit deiner Hochschule. Gib ihnen deinen Code: {code}",
+    "noGaps": "Noch keine Daten."
+  },
+  "pricing": {
+    "title": "Preise in Dinar. Einmal bezahlt, nie heimlich verlängert.",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich · 2 Monate gratis",
+    "perMonth": "TND / Monat",
+    "perYear": "TND / Jahr",
+    "start": "Kostenlos starten",
+    "choose": "{name} wählen",
+    "ai": "{n} KI-Nutzungen pro Monat",
+    "for": {
+      "FREE": "Mit einem Lebenslauf ausprobieren",
+      "STUDENT": "Praktika, Abschlussarbeit, erster Job",
+      "PRO": "Aktive Suche, mehrere Länder",
+      "AUTOPILOT": "Bewerbungen für dich vorbereitet"
+    },
+    "note": "Karte, e-DINAR oder Konnect-Wallet. Der Tarif endet zum Datum und du kehrst ohne Datenverlust zu Free zurück.",
+    "navLabel": "Preise"
+  },
+  "adminx": {
+    "payments": "Zahlungen",
+    "audit": "Audit-Log",
+    "attention": "Zahlungen, die Aufmerksamkeit brauchen",
+    "paid30": "{n} bezahlt in den letzten 30 Tagen · {amount} TND",
+    "recheck": "Konnect erneut fragen",
+    "rechecking": "Prüfe…",
+    "none": "Nichts zu tun.",
+    "when": "Wann",
+    "user": "Nutzer",
+    "action": "Aktion",
+    "target": "Ziel",
+    "amount": "Betrag",
+    "status": "Status"
   }
 }

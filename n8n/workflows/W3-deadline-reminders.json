@@ -1,0 +1,184 @@
+{
+  "id": "careerpilotW3rem",
+  "name": "CareerPilot · W3 Deadline reminders",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "dfe22609-f623-5c9b-8e09-6de220a9b3a7",
+      "name": "Daily 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.CAREER_API_URL }}/automation/reminders",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "53a998a4-0908-56a9-a825-56c8080df1d2",
+      "name": "Get reminders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst T = {\n  en: { subject: (t) => `Deadline soon: ${t}`, hi: 'Hi', body: (d) => `Your application is due on <strong>${d}</strong>. Still missing:`, cta: 'Open my folder' },\n  fr: { subject: (t) => `Date limite proche : ${t}`, hi: 'Bonjour', body: (d) => `Votre candidature est à envoyer avant le <strong>${d}</strong>. Il manque encore :`, cta: 'Ouvrir mon dossier' },\n  de: { subject: (t) => `Frist bald: ${t}`, hi: 'Hallo', body: (d) => `Deine Bewerbung ist fällig am <strong>${d}</strong>. Es fehlt noch:`, cta: 'Mappe öffnen' },\n  ar: { subject: (t) => `الموعد النهائي قريب: ${t}`, hi: 'مرحبًا', body: (d) => `آخر موعد لطلبك هو <strong>${d}</strong>. ما زال ينقص:`, cta: 'فتح الملف' },\n};\nreturn $input.all().map(({ json: r }) => {\n  const t = T[r.locale] || T.en;\n  const date = new Date(r.deadline).toLocaleDateString(r.locale || 'en');\n  return { json: {\n    to: r.email,\n    subject: t.subject(r.folderTitle),\n    html: `<div dir=\"${r.locale === 'ar' ? 'rtl' : 'ltr'}\" style=\"font-family:Inter,Arial,sans-serif;max-width:560px;margin:auto;color:#0f172a\">\n      <h2 style=\"font-size:20px\">${t.hi} ${esc(r.firstName)},</h2><p>${t.body(date)}</p>\n      <ul>${r.missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>\n      <p><a href=\"${esc(r.link)}\" style=\"background:#1d4ed8;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600\">${t.cta}</a></p></div>`,\n  } };\n});"
+      },
+      "id": "e1adc0fc-9ff8-5112-a24d-f1ffd0a725e1",
+      "name": "Build reminder email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "CareerPilot AI <no-reply@example.com>",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "b782e657-c327-5398-b579-5e5a78317631",
+      "name": "Send reminder",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { workflow: 'W3 Deadline reminders', status: 'OK', stats: { sent: $input.all().length } } }];"
+      },
+      "id": "121572ca-e633-5009-af50-4f9b029a9d4c",
+      "name": "Build run log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CAREER_API_URL }}/automation/runs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      },
+      "id": "cd8cf31a-ff8c-5bd3-84bb-d4b5cc0b4b8d",
+      "name": "Log run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 09:00": {
+      "main": [
+        [
+          {
+            "node": "Get reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get reminders": {
+      "main": [
+        [
+          {
+            "node": "Build reminder email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build reminder email": {
+      "main": [
+        [
+          {
+            "node": "Send reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send reminder": {
+      "main": [
+        [
+          {
+            "node": "Build run log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build run log": {
+      "main": [
+        [
+          {
+            "node": "Log run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

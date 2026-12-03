@@ -1,8 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { ChecklistItemStatus } from '@prisma/client';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { ChecklistItemStatus, FolderStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
-import { resolveChecklistTemplate } from './checklist-templates';
+import { ChecklistTemplateItem, resolveChecklistTemplate } from './checklist-templates';
 import {
   AddChecklistItemDto,
   CreateApplicationFolderDto,
@@ -86,7 +86,11 @@ export class ApplicationsService {
     return folder;
   }
 
-  async create(userId: string, dto: CreateApplicationFolderDto) {
+  async create(
+    userId: string,
+    dto: CreateApplicationFolderDto,
+    extraItems: ChecklistTemplateItem[] = [],
+  ) {
     const [country, trainingType, language] = await Promise.all([
       this.prisma.country.findUnique({ where: { id: dto.countryId } }),
       this.prisma.trainingType.findUnique({ where: { id: dto.trainingTypeId } }),
@@ -118,7 +122,7 @@ export class ApplicationsService {
             trainingCode: trainingType.code,
             progressPercent: 0,
             items: {
-              create: template.items.map((item, index) => ({
+              create: [...template.items, ...extraItems].map((item, index) => ({
                 title: item.title,
                 description: item.description,
                 category: item.category,
@@ -141,6 +145,12 @@ export class ApplicationsService {
 
   async update(userId: string, id: string, dto: UpdateApplicationFolderDto) {
     const existing = await this.findOne(userId, id);
+    const proof = dto.proof?.trim() || existing.proof;
+    // "Sent" is a claim we only show with evidence.
+    if (dto.status === FolderStatus.SUBMITTED && !proof) {
+      throw new BadRequestException('Add a proof (receipt, confirmation email or sent-mail reference) to mark it as sent');
+    }
+    const becameSubmitted = dto.status === FolderStatus.SUBMITTED && existing.status !== FolderStatus.SUBMITTED;
     return this.prisma.applicationFolder.update({
       where: { id: existing.id },
       data: {
@@ -156,6 +166,9 @@ export class ApplicationsService {
         status: dto.status ?? existing.status,
         deadline: dto.deadline ? new Date(dto.deadline) : existing.deadline,
         notes: dto.notes !== undefined ? dto.notes : existing.notes,
+        proof,
+        submittedAt: becameSubmitted ? new Date() : existing.submittedAt,
+        interviewAt: dto.interviewAt ? new Date(dto.interviewAt) : existing.interviewAt,
       },
     });
   }

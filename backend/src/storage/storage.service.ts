@@ -195,4 +195,15 @@ export class StorageService implements OnModuleInit {
   async deleteObject(objectKey: string): Promise<void> {
     await this.client.removeObject(this.bucket, objectKey);
   }
+
+  /** Removes every file a user uploaded (all keys live under users/{userId}/). Returns the count. */
+  async deleteUserObjects(userId: string): Promise<number> {
+    const keys: string[] = [];
+    const stream = this.client.listObjectsV2(this.bucket, `users/${userId}/`, true);
+    for await (const obj of stream) {
+      if (obj.name) keys.push(obj.name);
+    }
+    if (keys.length) await this.client.removeObjects(this.bucket, keys);
+    return keys.length;
+  }
 }

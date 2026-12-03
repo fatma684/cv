@@ -11,7 +11,26 @@
     "admin": "Administration",
     "logout": "Déconnexion",
     "login": "Connexion",
-    "register": "Créer un compte"
+    "register": "Créer un compte",
+    "jobs": "Offres pour moi",
+    "groupFind": "Trouver",
+    "groupApply": "Postuler",
+    "groupGrow": "Progresser",
+    "groupAccount": "Compte",
+    "aiUses": "Utilisations IA",
+    "plan": "Offre",
+    "autopilot": "Autopilot",
+    "inbox": "Boîte de réception",
+    "learning": "Plan de compétences",
+    "interview": "Préparer l’entretien",
+    "billing": "Offre & paiements",
+    "postings": "Annonces",
+    "cohort": "Insertion de la promo",
+    "groupHiring": "Recrutement",
+    "groupSchool": "Service carrières",
+    "groupOps": "Exploitation",
+    "notifications": "Notifications",
+    "noNotifications": "Rien ne vous attend."
   },
   "dashboard": {
     "welcome": "Bienvenue",
@@ -50,6 +69,565 @@
     "loading": "Chargement...",
     "search": "Rechercher...",
     "confirmApply": "Confirmer et appliquer",
-    "reject": "Rejeter"
+    "reject": "Rejeter",
+    "exportWord": "Exporter Word"
+  },
+  "landing": {
+    "badge": "Emplois · Ausbildung · Stages à l’étranger",
+    "title": "Déposez votre CV. Recevez les offres qui vous correspondent — et ce qu’il vous manque.",
+    "subtitle": "CareerPilot analyse chaque jour les sites d’emploi officiels, note chaque offre par rapport à votre CV et vous dit quels documents, compétences et corrections il vous faut avant de postuler.",
+    "ctaPrimary": "Trouver mes offres",
+    "ctaSecondary": "Comment ça marche",
+    "note": "Offre gratuite · Sans carte bancaire · Votre CV n’est analysé qu’avec votre accord",
+    "bestMatch": "Votre meilleure offre du jour",
+    "updated": "mis à jour il y a 2 h",
+    "demoTitle": "Ausbildung Mécatronique",
+    "demoMeta": "Example GmbH · Stuttgart · sept. 2027",
+    "demoFit1": "Allemand B1 exigé — vous l’avez",
+    "demoFit2": "Bac technique correspondant",
+    "demoMiss1": "Manque : traduction assermentée du diplôme",
+    "demoMiss2": "Ajoutez « SPS / PLC » à votre CV",
+    "fixApply": "Corriger et postuler",
+    "howTitle": "Comment ça marche",
+    "stepLabel": "ÉTAPE",
+    "steps": [
+      {
+        "title": "Indiquez votre objectif",
+        "text": "Emploi, Ausbildung ou stage. Pays, ville, domaine — 2 minutes."
+      },
+      {
+        "title": "Importez ou créez votre CV",
+        "text": "Nous le notons (qualité et ATS) puis cherchons pour vous sur les sites officiels."
+      },
+      {
+        "title": "Recevez des offres + une to-do",
+        "text": "Chaque offre montre pourquoi vous correspondez et ce qu’il manque."
+      },
+      {
+        "title": "Postulez avec un dossier prêt",
+        "text": "Un clic crée la checklist. Nous vous rappelons avant les échéances."
+      }
+    ],
+    "features": [
+      {
+        "title": "Alertes quotidiennes",
+        "text": "Par e-mail ou Telegram. Seulement les offres qui vous correspondent."
+      },
+      {
+        "title": "Checklists par pays",
+        "text": "Allemagne → Ausbildung : toutes les pièces, avec statut et dépôt."
+      },
+      {
+        "title": "Une IA sous votre contrôle",
+        "text": "Chaque modification IA est une proposition. Rien n’est enregistré sans votre accord."
+      }
+    ],
+    "privacy": "Confidentialité (RGPD)"
+  },
+  "onboarding": {
+    "stepOf": "Étape {n} sur 4",
+    "back": "Retour",
+    "continue": "Continuer",
+    "finish": "Trouver mes offres",
+    "saving": "Recherche de vos offres…",
+    "skip": "Plus tard",
+    "q1Title": "Que cherchez-vous ?",
+    "q1Sub": "Plusieurs choix possibles. Cela nous indique où chercher.",
+    "types": {
+      "JOB": {
+        "label": "Emploi",
+        "desc": "Poste à temps plein ou partiel"
+      },
+      "AUSBILDUNG": {
+        "label": "Ausbildung",
+        "desc": "Formation professionnelle rémunérée, 2 à 3,5 ans"
+      },
+      "INTERNSHIP": {
+        "label": "Stage",
+        "desc": "Praktikum, 2 à 12 mois"
+      }
+    },
+    "q2Title": "Où voulez-vous aller ?",
+    "country": "Pays",
+    "countryNote": "La recherche automatique couvre actuellement l’Allemagne. Autres pays : offres ajoutées par nos partenaires.",
+    "cities": "Villes (facultatif)",
+    "citiesHint": "Séparées par des virgules. Vide = tout le pays.",
+    "remote": "Offres en télétravail aussi",
+    "q3Title": "Votre domaine",
+    "field": "Domaine professionnel",
+    "fieldHint": "ex. Mécatronique, Soins infirmiers, Informatique, Hôtellerie",
+    "keywords": "Métiers à rechercher",
+    "keywordsHint": "Séparés par des virgules, dans la langue du pays (ex. Mechatroniker, Elektroniker).",
+    "q4Title": "Votre CV et vos alertes",
+    "cv": "CV utilisé pour la recherche",
+    "cvNone": "Vous n’avez pas encore de CV.",
+    "createCv": "Créer ou importer un CV",
+    "alerts": "Alertes emploi",
+    "email": "E-mail",
+    "telegram": "Telegram",
+    "none": "Aucune alerte",
+    "daily": "Chaque jour",
+    "weekly": "Chaque semaine",
+    "telegramId": "ID de chat Telegram",
+    "telegramHint": "Envoyez /start à notre bot puis collez l’ID qu’il vous renvoie.",
+    "consent": "J’accepte que mon CV soit analysé (y compris par IA) et comparé aux offres. Je peux retirer mon accord à tout moment dans Profil.",
+    "consentRequired": "Votre accord est nécessaire pour trouver des offres.",
+    "pickOne": "Choisissez au moins une option.",
+    "fieldRequired": "Indiquez votre domaine."
+  },
+  "jobs": {
+    "title": "Offres pour moi",
+    "subtitle": "Trouvées par notre recherche quotidienne et notées selon votre CV.",
+    "scanNow": "Relancer la recherche",
+    "scanning": "Recherche…",
+    "scanDone": "{n} nouvelles offres",
+    "tabs": {
+      "NEW": "Nouvelles",
+      "SAVED": "Enregistrées",
+      "APPLIED": "Postulées",
+      "DISMISSED": "Écartées"
+    },
+    "allTypes": "Tous les types",
+    "type": "Type",
+    "minScore": "Score min.",
+    "empty": "Rien pour l’instant.",
+    "emptyNew": "Pas de nouvelle offre pour le moment. De nouvelles offres arrivent toutes les 6 h — ou enrichissez les mots-clés de votre CV.",
+    "setupTitle": "Activez la recherche d’offres",
+    "setupText": "Répondez à 4 questions et nous trouverons des emplois, places d’Ausbildung et stages adaptés à votre CV.",
+    "setup": "Configurer en 2 minutes",
+    "view": "Voir",
+    "save": "Enregistrer",
+    "saved": "Enregistrée",
+    "dismiss": "Pas intéressé",
+    "restore": "Restaurer",
+    "match": "match",
+    "missingCount": "{n} à corriger",
+    "allGood": "Rien ne manque",
+    "back": "Toutes les offres",
+    "openOffer": "Voir l’offre originale",
+    "deadline": "Date limite",
+    "starts": "Début",
+    "posted": "Publiée",
+    "whyFit": "Pourquoi vous correspondez",
+    "whatsMissing": "Ce qu’il manque",
+    "documents": "Documents",
+    "skills": "Compétences & CV",
+    "bestPractices": "Bonnes pratiques pour cette offre",
+    "noneMissing": "Rien ne manque — vous pouvez postuler.",
+    "noReasons": "Correspondance partielle : lisez le détail de l’offre.",
+    "improveCv": "Améliorer mon CV pour cette offre",
+    "coverLetter": "Rédiger la lettre",
+    "startApplication": "Démarrer la candidature",
+    "openFolder": "Ouvrir le dossier",
+    "applying": "Création du dossier…",
+    "aiPending": "Proposition IA prête. Rien n’est enregistré sans votre confirmation.",
+    "review": "Voir les modifications",
+    "addToCv": "Ajouter au CV",
+    "source": "Source",
+    "topThisWeek": "Meilleures offres",
+    "seeAll": "Voir toutes les offres",
+    "missingForBest": "Ce qu’il manque pour votre meilleure offre",
+    "newMatches": "Nouvelles offres",
+    "keywordsTitle": "Mots-clés demandés par les employeurs",
+    "keywordsHint": "Issus de vos offres. N’ajoutez que ce qui est vrai pour vous.",
+    "inOffers": "dans {n} offres",
+    "add": "Ajouter",
+    "preferencesTitle": "Préférences de recherche",
+    "preferencesHint": "Utilisées par la recherche quotidienne. Enregistrer relance une recherche.",
+    "privacyTitle": "Confidentialité",
+    "consentLabel": "Autoriser l’analyse de mon CV et la comparaison avec les offres",
+    "consentOff": "Recherche en pause. Votre CV n’est plus analysé ni comparé.",
+    "deleteMatches": "Supprimer toutes mes offres",
+    "deleteConfirm": "Supprimer toutes les offres (les candidatures sont conservées) ?",
+    "deleted": "Offres supprimées.",
+    "savedOk": "Préférences enregistrées.",
+    "requestedByOffer": "Demandé par l’offre",
+    "requiredByCountry": "Exigé pour ce pays",
+    "remote": "Télétravail",
+    "closed": "Offre retirée",
+    "via": "Source : {n}"
+  },
+  "automation": {
+    "title": "Automatisation",
+    "users": "Utilisateurs",
+    "offersToday": "Offres récupérées (24 h)",
+    "matchesToday": "Correspondances créées (24 h)",
+    "failed": "Échecs (24 h)",
+    "consenting": "Utilisateurs avec recherche active",
+    "runs": "Exécutions des workflows n8n",
+    "workflow": "Workflow",
+    "status": "Statut",
+    "when": "Quand",
+    "message": "Détails",
+    "sources": "Offres par source",
+    "empty": "Aucune exécution. Importez les workflows de n8n/workflows dans n8n puis activez-les.",
+    "openN8n": "Ouvrir n8n",
+    "boardsTitle": "Pages carrières d'entreprises",
+    "boardsText": "Entreprises dont les offres publiques Greenhouse, Lever ou Ashby sont analysées deux fois par jour.",
+    "provider": "ATS",
+    "slug": "Identifiant du site",
+    "slugHint": "Dans l'URL de la page carrières, ex. boards.greenhouse.io/gitlab → gitlab",
+    "company": "Nom de l'entreprise",
+    "add": "Ajouter",
+    "adding": "Vérification…",
+    "scanNow": "Analyser maintenant",
+    "scanning": "Analyse…",
+    "active": "Actif",
+    "lastScan": "Dernière analyse",
+    "postings": "Offres",
+    "remove": "Retirer",
+    "removeConfirm": "Ne plus suivre cette entreprise ? Ses offres ouvertes seront marquées comme retirées.",
+    "noBoards": "Aucune entreprise suivie. Ajoutez-en une ci-dessus.",
+    "never": "Jamais",
+    "scanResult": "{n} offres mises à jour"
+  },
+  "account": {
+    "planTitle": "Offre et consommation",
+    "plan": "Offre actuelle",
+    "aiUsage": "Générations IA ce mois-ci",
+    "resetsOn": "Remise à zéro le {date}",
+    "plansSoon": "Les offres payantes ne sont pas encore en vente. Les prix ci-dessous sont ceux que nous prévoyons.",
+    "perMonth": "TND / mois",
+    "aiPerMonth": "{n} générations IA / mois",
+    "dataTitle": "Vos données",
+    "dataText": "Téléchargez tout ce que nous conservons sur vous, ou supprimez définitivement votre compte.",
+    "export": "Télécharger mes données (JSON)",
+    "exporting": "Préparation…",
+    "deleteTitle": "Supprimer mon compte",
+    "deleteText": "Cela supprime définitivement votre profil, vos CV, lettres, dossiers de candidature, fichiers et offres proposées. Action irréversible.",
+    "password": "Mot de passe actuel",
+    "typeDelete": "Tapez DELETE pour confirmer",
+    "deleteBtn": "Supprimer définitivement mon compte",
+    "deleting": "Suppression…",
+    "planNames": {
+      "FREE": "Gratuit",
+      "STUDENT": "Étudiant",
+      "PRO": "Professionnel",
+      "AUTOPILOT": "Career Autopilot",
+      "ENTERPRISE": "Entreprise"
+    },
+    "payWithKonnect": "Paiement sécurisé par carte, e-DINAR ou portefeuille Konnect. Les offres payantes ne se renouvellent pas automatiquement.",
+    "buyMonth": "{n} TND / mois",
+    "buyYear": "{n} TND / an",
+    "redirecting": "Redirection…",
+    "paidUntil": "payé jusqu'au {date}",
+    "paymentsTitle": "Paiements",
+    "periods": {
+      "MONTHLY": "1 mois",
+      "YEARLY": "1 an"
+    },
+    "paymentStatus": {
+      "PENDING": "En attente",
+      "COMPLETED": "Payé",
+      "FAILED": "Échoué"
+    },
+    "paymentResult": {
+      "completed": "Paiement confirmé. Votre offre est active.",
+      "pending": "Paiement pas encore confirmé. Si vous avez payé, actualisez dans une minute.",
+      "failed": "Le paiement n'a pas pu être vérifié. Aucune offre n'a été facturée.",
+      "error": "Impossible de vérifier le paiement. Si vous avez été débité, contactez le support."
+    }
+  },
+  "cvFix": {
+    "subtitle": "Modifiez à gauche, voyez votre CV à droite. Les cercles rouges montrent quoi corriger — ils n'apparaissent jamais dans le fichier téléchargé.",
+    "title": "Correction",
+    "intro": "Nous lisons votre CV comme les logiciels des recruteurs. Chaque erreur est entourée en rouge sur votre CV.",
+    "score": "Score du CV",
+    "left": "{n} erreurs à corriger",
+    "leftOne": "1 erreur à corriger",
+    "ready": "Plus aucune erreur. Votre CV est prêt à être envoyé.",
+    "mistake": "Erreur {n}",
+    "fix": "Corriger",
+    "showMe": "Me montrer",
+    "askAi": "Améliorer avec l'IA",
+    "fixed": "Corrigé",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "preview": "Votre CV",
+    "linkLabel": "Lien GitHub, LinkedIn ou portfolio",
+    "phoneLabel": "Numéro de téléphone",
+    "langName": "Langue",
+    "langLevel": "Niveau",
+    "degree": "Diplôme",
+    "institution": "École ou université",
+    "year": "Année",
+    "loadError": "Impossible de charger les corrections.",
+    "m": {
+      "no-link": {
+        "t": "pas de lien GitHub ou LinkedIn",
+        "why": "Les recruteurs ouvrent votre profil avant de vous appeler.",
+        "note": "Pas de lien : c'est la 1re chose cherchée"
+      },
+      "no-phone": {
+        "t": "pas de numéro de téléphone",
+        "why": "Beaucoup de recruteurs appellent avant d'écrire.",
+        "note": "Comment vous appeler ?"
+      },
+      "short-summary": {
+        "t": "profil trop court",
+        "why": "Écrivez 3 lignes : ce que vous faites, avec quoi, ce que vous cherchez.",
+        "note": "Dites ce que vous faites en 3 lignes"
+      },
+      "no-experience": {
+        "t": "aucune expérience",
+        "why": "Ajoutez stages, projet de fin d'études ou jobs étudiants.",
+        "note": "Ajoutez stages et projets"
+      },
+      "thin-experience": {
+        "t": "expérience trop courte",
+        "why": "Décrivez ce que vous avez construit, avec quels outils, pour qui.",
+        "note": "Trop court : qu'avez-vous fait ?"
+      },
+      "no-numbers": {
+        "t": "aucun chiffre dans votre expérience",
+        "why": "Donnez des chiffres : utilisateurs, endpoints, clients, % plus rapide.",
+        "note": "Pas de chiffres : combien ? pour qui ?"
+      },
+      "no-education": {
+        "t": "aucune formation",
+        "why": "La plupart des offres demandent un diplôme. Ajoutez le dernier.",
+        "note": "Où avez-vous étudié ?"
+      },
+      "few-skills": {
+        "t": "trop peu de compétences",
+        "why": "Listez 6 à 12 compétences demandées dans votre domaine.",
+        "note": "Ajoutez des compétences des offres"
+      },
+      "no-languages": {
+        "t": "pas de section Langues",
+        "why": "La plupart des offres demandent votre niveau d'anglais ou de français.",
+        "note": "Manque : vos langues et niveaux"
+      }
+    }
+  },
+  "notify": {
+    "newMatches": "{n} nouvelles offres aujourd’hui",
+    "approvals": "{n} candidatures attendent votre accord",
+    "emails": "{n} e-mails de recruteurs à voir",
+    "invitations": "{n} invitations d’employeurs",
+    "advising": "Votre école vous propose un accompagnement",
+    "accepted": "{n} candidats ont accepté votre invitation",
+    "failedRuns": "{n} automatisations en échec",
+    "pendingPayments": "{n} paiements encore en attente"
+  },
+  "authx": {
+    "accountType": "Je suis",
+    "types": {
+      "candidate": "Candidat·e",
+      "employer": "Employeur",
+      "university": "Université"
+    },
+    "organization": "Nom de l’entreprise ou de l’université"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "subtitle": "Prépare les candidatures qui respectent vos règles et s’arrête en cas de doute. Il n’envoie jamais rien à votre place.",
+    "on": "Actif",
+    "off": "En pause",
+    "modeTitle": "Jusqu’où doit-il aller ?",
+    "modes": {
+      "SUGGEST": {
+        "title": "Suggérer",
+        "text": "Liste seulement les offres qui passent vos règles."
+      },
+      "PREPARE": {
+        "title": "Préparer",
+        "text": "Prépare chaque candidature et attend votre accord."
+      },
+      "AUTO_PREPARE": {
+        "title": "Tout préparer",
+        "text": "Crée le dossier tout de suite ; vous l’envoyez vous-même."
+      }
+    },
+    "waiting": "En attente · {n}",
+    "empty": "Rien en attente. Les nouvelles candidatures apparaissent ici quand une offre passe vos règles.",
+    "approve": "Préparer la candidature",
+    "skip": "Passer",
+    "openFolder": "Ouvrir le dossier",
+    "stopped": "Arrêté — manque : {list}",
+    "ready": "Prête à préparer",
+    "approved": "Préparée",
+    "skipped": "Passée",
+    "history": "Déjà décidé",
+    "rules": "Vos règles",
+    "minScore": "Score minimum",
+    "maxPerDay": "Maximum par jour",
+    "never": "Ne jamais postuler chez",
+    "neverHint": "Noms d’entreprises, séparés par des virgules",
+    "safety": "S’arrête toujours si un document manque ou si l’offre est close. Vous envoyez chaque candidature vous-même et gardez la preuve.",
+    "save": "Enregistrer les règles",
+    "saved": "Règles enregistrées."
+  },
+  "inbox": {
+    "title": "Boîte de réception",
+    "subtitle": "Les e-mails de recruteurs que vous transférez à",
+    "copy": "Copier l’adresse",
+    "copied": "Copiée",
+    "empty": "Aucun e-mail. Transférez l’e-mail d’un recruteur à votre adresse et il apparaîtra ici.",
+    "kinds": {
+      "INTERVIEW": "Entretien",
+      "DOCUMENTS": "Documents demandés",
+      "RECEIVED": "Reçue",
+      "REJECTION": "Refus",
+      "OTHER": "Autre"
+    },
+    "understood": "Nous avons compris :",
+    "meaning": {
+      "INTERVIEW": "une invitation à un entretien — passe la candidature en Entretien.",
+      "DOCUMENTS": "des documents sont demandés — ajoutés à la checklist.",
+      "RECEIVED": "votre candidature est reçue — marquée envoyée, avec cet e-mail comme preuve.",
+      "REJECTION": "un refus — clôt la candidature.",
+      "OTHER": "rien à changer."
+    },
+    "apply": "Appliquer à la candidature",
+    "applied": "Fait",
+    "linked": "lié à « {title} »",
+    "notLinked": "lié à aucune candidature",
+    "reply": "Réponse suggérée — nous ne l’envoyons jamais pour vous",
+    "copyReply": "Copier la réponse",
+    "select": "Choisissez un message à gauche."
+  },
+  "learning": {
+    "title": "Plan de compétences",
+    "subtitle": "Construit à partir de vos {n} offres actuelles.",
+    "gaps": "Lacunes, selon le nombre d’offres qui les demandent",
+    "share": "{n} % de vos offres",
+    "empty": "Aucune lacune — ou aucune offre. Configurez d’abord la recherche.",
+    "week": "Plan · {skill}",
+    "pick": "Planifier",
+    "noneSelected": "Choisissez une compétence pour obtenir un plan pas à pas."
+  },
+  "interview": {
+    "title": "Préparer l’entretien",
+    "subtitle": "Questions construites à partir de l’offre et de votre CV.",
+    "pick": "Choisir une offre",
+    "noMatch": "Ouvrez une offre parmi vos correspondances et choisissez « Préparer l’entretien ».",
+    "start": "Préparer l’entretien",
+    "types": {
+      "technical": "Technique",
+      "behavioural": "Comportemental",
+      "hr": "RH",
+      "language": "Langue"
+    },
+    "question": "Question {n} sur {m}",
+    "why": "Pourquoi ils peuvent la poser :",
+    "answer": "Votre réponse",
+    "feedback": "Obtenir un retour",
+    "next": "Question suivante",
+    "fbTitle": "Retour",
+    "fbEmpty": "Répondez, puis demandez un retour. Nous vérifions la structure (situation, action, résultat), les chiffres et la durée.",
+    "length": "{w} mots · environ {s} s à l’oral",
+    "checks": {
+      "situation": "Situation",
+      "action": "Votre action",
+      "result": "Résultat",
+      "numbers": "Un chiffre",
+      "length": "Durée (30 s – 2 min)",
+      "ownership": "Dit « je », pas seulement « nous »"
+    }
+  },
+  "billing": {
+    "title": "Offre & paiements",
+    "subtitle": "Payé une fois, jamais renouvelé dans votre dos."
+  },
+  "sharing": {
+    "title": "Qui peut me voir",
+    "visible": "Les employeurs peuvent me trouver (score et compétences seulement ; mon nom n’apparaît que si j’accepte une invitation)",
+    "school": "Partager ma progression avec mon école",
+    "schoolCode": "Code de mon école",
+    "saved": "Enregistré."
+  },
+  "invitations": {
+    "title": "Invitations d’employeurs",
+    "from": "{company} vous invite à postuler",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "status": {
+      "PENDING": "En attente",
+      "ACCEPTED": "Acceptée",
+      "DECLINED": "Refusée"
+    }
+  },
+  "employer": {
+    "title": "Annonces",
+    "subtitle": "Publier des stages et des emplois est gratuit. Les candidats visibles sont évalués pour chaque annonce.",
+    "new": "Nouvelle annonce",
+    "closeForm": "Fermer le formulaire",
+    "fTitle": "Intitulé",
+    "type": "Type",
+    "country": "Pays (2 lettres)",
+    "city": "Ville",
+    "remote": "Télétravail possible",
+    "skills": "Compétences indispensables",
+    "skillsHint": "Séparées par des virgules",
+    "description": "Description (20 caractères minimum)",
+    "deadline": "Clôture le",
+    "publish": "Publier l’annonce",
+    "live": "Annonces · {n}",
+    "colPosting": "Annonce",
+    "colStrong": "Bons profils",
+    "colInvites": "Invitations",
+    "colCloses": "Clôture",
+    "shortlist": "Présélection",
+    "close": "Clore",
+    "closed": "Close",
+    "none": "Aucune annonce.",
+    "back": "Toutes les annonces",
+    "shortlistTitle": "Présélection · {title}",
+    "shortlistSub": "Seulement les candidats qui ont choisi d’être visibles. Nom et contact apparaissent quand ils acceptent.",
+    "left": "Invitations restantes : {n} sur 10",
+    "invite": "Inviter à postuler",
+    "invited": "Invité·e",
+    "anon": "Candidat·e",
+    "noCands": "Aucun candidat visible au-dessus de 60 pour l’instant. L’évaluation tourne chaque jour."
+  },
+  "university": {
+    "title": "Promo · {code}",
+    "subtitle": "Chiffres issus uniquement des {n} étudiants qui ont choisi de partager avec leur école.",
+    "all": "Toutes les filières",
+    "applied": "Ont postulé au moins une fois",
+    "interviews": "Ont eu un entretien",
+    "offers": "Ont reçu une offre",
+    "gaps": "Demandé par les employeurs, absent de la promo",
+    "gapShare": "{n} % des offres",
+    "needHelp": "Étudiants sans bonne correspondance",
+    "offer": "Proposer un accompagnement",
+    "offered": "Proposé",
+    "none": "Aucun étudiant ne partage encore avec votre école. Donnez-leur votre code : {code}",
+    "noGaps": "Pas encore de données."
+  },
+  "pricing": {
+    "title": "Prix en dinars. Payé une fois, jamais renouvelé dans votre dos.",
+    "monthly": "Mensuel",
+    "yearly": "Annuel · 2 mois offerts",
+    "perMonth": "TND / mois",
+    "perYear": "TND / an",
+    "start": "Commencer gratuitement",
+    "choose": "Choisir {name}",
+    "ai": "{n} usages IA par mois",
+    "for": {
+      "FREE": "Essayer avec un CV",
+      "STUDENT": "Stages, PFE, premier emploi",
+      "PRO": "Recherche active, plusieurs pays",
+      "AUTOPILOT": "Candidatures préparées pour vous"
+    },
+    "note": "Carte, e-DINAR ou portefeuille Konnect. L’offre s’arrête à sa date et vous revenez à Gratuit sans rien perdre.",
+    "navLabel": "Tarifs"
+  },
+  "adminx": {
+    "payments": "Paiements",
+    "audit": "Journal d’audit",
+    "attention": "Paiements à vérifier",
+    "paid30": "{n} payés ces 30 derniers jours · {amount} TND",
+    "recheck": "Redemander à Konnect",
+    "rechecking": "Vérification…",
+    "none": "Rien à vérifier.",
+    "when": "Quand",
+    "user": "Utilisateur",
+    "action": "Action",
+    "target": "Cible",
+    "amount": "Montant",
+    "status": "Statut"
   }
 }

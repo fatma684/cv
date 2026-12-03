@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader } from '@/components/layout/page-header';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -89,14 +90,14 @@ export default function ApplicationsPage() {
   };
 
   return (
-    <div className="space-y-8">
-      <h1 className="text-2xl font-bold">{t.nav.applications}</h1>
+    <div className="flex flex-col gap-[22px]">
+      <PageHeader title={t.nav.applications} />
 
       {error && <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</div>}
 
       <form
         onSubmit={handleCreate}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+        className="space-y-4 card p-6"
       >
         <h2 className="flex items-center gap-2 text-base font-semibold">
           <FolderPlus className="h-5 w-5 text-brand-600" />
@@ -109,13 +110,13 @@ export default function ApplicationsPage() {
             placeholder="Titre (ex: Ausbildung Pflege Berlin)"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+            className="field"
           />
           <select
             required
             value={form.countryId}
             onChange={(e) => setForm({ ...form, countryId: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="field"
           >
             {refs.countries.map((c) => (
               <option key={c.id} value={c.id}>
@@ -127,7 +128,7 @@ export default function ApplicationsPage() {
             required
             value={form.trainingTypeId}
             onChange={(e) => setForm({ ...form, trainingTypeId: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="field"
           >
             {refs.trainingTypes.map((tt) => (
               <option key={tt.id} value={tt.id}>
@@ -139,7 +140,7 @@ export default function ApplicationsPage() {
             required
             value={form.languageId}
             onChange={(e) => setForm({ ...form, languageId: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="field"
           >
             {refs.languages.map((l) => (
               <option key={l.id} value={l.id}>
@@ -153,20 +154,20 @@ export default function ApplicationsPage() {
             placeholder="Domaine professionnel"
             value={form.professionalField}
             onChange={(e) => setForm({ ...form, professionalField: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+            className="field"
           />
           <input
             type="text"
             placeholder="Établissement / Entreprise"
             value={form.company}
             onChange={(e) => setForm({ ...form, company: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+            className="field"
           />
         </div>
         <button
           type="submit"
           disabled={busy || !form.countryId}
-          className="rounded-xl bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+          className="btn-primary"
         >
           Créer le dossier
         </button>
@@ -181,7 +182,7 @@ export default function ApplicationsPage() {
             return (
               <div
                 key={folder.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col justify-between card p-5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">

@@ -100,6 +100,17 @@ export class UpdateApplicationFolderDto {
   @IsString()
   @MaxLength(2000)
   notes?: string;
+
+  @ApiPropertyOptional({ description: 'Required to mark as submitted: receipt number, confirmation email, sent-mail reference' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  proof?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsDateString()
+  interviewAt?: string;
 }
 
 export class UpdateChecklistItemDto {

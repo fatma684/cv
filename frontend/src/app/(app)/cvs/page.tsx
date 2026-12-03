@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader } from '@/components/layout/page-header';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -120,9 +121,9 @@ export default function CvsPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="flex flex-col gap-[22px]">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold">{t.nav.cvs}</h1>
+        <PageHeader title={t.nav.cvs} />
       </div>
 
       {error && (
@@ -134,7 +135,7 @@ export default function CvsPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <form
           onSubmit={handleCreate}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-4 card p-6"
         >
           <h2 className="flex items-center gap-2 text-base font-semibold">
             <FilePlus2 className="h-5 w-5 text-brand-600" />
@@ -146,7 +147,7 @@ export default function CvsPage() {
             placeholder="Titre (ex: Lebenslauf — Ausbildung Pflege)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-transparent px-3.5 py-2 text-sm dark:border-slate-700"
+            className="field"
           />
           <div className="grid grid-cols-2 gap-3">
             <input
@@ -154,12 +155,12 @@ export default function CvsPage() {
               placeholder="Poste / Formation visée"
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3.5 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
             <select
               value={languageCode}
               onChange={(e) => setLanguageCode(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+              className="field"
             >
               <option value="fr">Français</option>
               <option value="de">Deutsch</option>
@@ -178,7 +179,7 @@ export default function CvsPage() {
 
         <form
           onSubmit={handleImport}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-4 card p-6"
         >
           <h2 className="flex items-center gap-2 text-base font-semibold">
             <FileUp className="h-5 w-5 text-emerald-600" />
@@ -214,7 +215,7 @@ export default function CvsPage() {
           cvs.map((cv) => (
             <div
               key={cv.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+              className="flex flex-col justify-between card p-5"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">

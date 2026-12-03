@@ -1,4 +1,5 @@
-import { IsBoolean, IsEnum, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Equals, IsBoolean, IsEnum, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 
@@ -55,6 +56,17 @@ export class UpdateProfileDto {
   @IsOptional()
   @IsIn(['fr', 'de', 'en', 'ar'])
   preferredLocale?: string;
+
+  @ApiPropertyOptional({ description: 'Code given by your university career office' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  universityCode?: string;
+
+  @ApiPropertyOptional({ description: 'Share your placement progress with your university' })
+  @IsOptional()
+  @IsBoolean()
+  shareWithSchool?: boolean;
 }
 
 export class AdminUpdateRoleDto {
@@ -65,4 +77,15 @@ export class AdminUpdateRoleDto {
 export class AdminUpdateStatusDto {
   @IsBoolean()
   isActive!: boolean;
+}
+
+export class DeleteAccountDto {
+  @ApiProperty({ description: 'Current password, re-entered to confirm' })
+  @IsString()
+  @MaxLength(128)
+  password!: string;
+
+  @ApiProperty({ example: 'DELETE' })
+  @Equals('DELETE')
+  confirm!: string;
 }

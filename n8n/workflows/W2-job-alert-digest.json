@@ -1,0 +1,371 @@
+{
+  "id": "careerpilotW2dig",
+  "name": "CareerPilot · W2 Job alert digest",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "31a995e1-d6a5-5358-a432-c62f2a715e6f",
+      "name": "Daily 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "0d8a2f70-40b4-5f19-bd23-e70a4fc310b9",
+      "name": "Monday 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { frequency: 'DAILY' } }];"
+      },
+      "id": "d39c0db9-1333-5c74-94ee-1d6db6046c21",
+      "name": "Daily",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { frequency: 'WEEKLY' } }];"
+      },
+      "id": "b3f5043e-1ee1-5327-9e2d-d0537655e3ba",
+      "name": "Weekly",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.CAREER_API_URL }}/automation/digests?frequency={{ $json.frequency }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e32b676b-0033-56c1-a1b2-a5da095f901a",
+      "name": "Get digests",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst T = {\n  en: { subject: (n) => `${n} new job matches for you`, hi: 'Hi', intro: 'We found new offers that fit your CV:', cta: 'Open', foot: 'You get this email because job alerts are on in your CareerPilot profile.' },\n  fr: { subject: (n) => `${n} nouvelles offres pour vous`, hi: 'Bonjour', intro: 'Nous avons trouvé de nouvelles offres adaptées à votre CV :', cta: 'Voir', foot: 'Vous recevez cet e-mail car les alertes emploi sont activées dans votre profil CareerPilot.' },\n  de: { subject: (n) => `${n} neue passende Stellen für dich`, hi: 'Hallo', intro: 'Wir haben neue Angebote gefunden, die zu deinem Lebenslauf passen:', cta: 'Öffnen', foot: 'Du erhältst diese E-Mail, weil Job-Alerts in deinem CareerPilot-Profil aktiv sind.' },\n  ar: { subject: (n) => `${n} فرص عمل جديدة تناسبك`, hi: 'مرحبًا', intro: 'وجدنا عروضًا جديدة تناسب سيرتك الذاتية:', cta: 'فتح', foot: 'تتلقى هذا البريد لأن تنبيهات الوظائف مفعّلة في ملفك على CareerPilot.' },\n};\nreturn $input.all().filter((i) => i.json.channel === 'EMAIL').map(({ json: u }) => {\n  const t = T[u.locale] || T.en;\n  const rows = u.matches.map((m) => `\n    <tr><td style=\"padding:12px 0;border-bottom:1px solid #e2e8f0\">\n      <strong style=\"display:inline-block;min-width:44px;color:#1d4ed8\">${m.score}</strong>\n      <strong>${esc(m.title)}</strong><br><span style=\"color:#475569\">${esc([m.company, m.city].filter(Boolean).join(' · '))}</span>\n    </td><td style=\"text-align:right\"><a href=\"${esc(m.link)}\" style=\"color:#1d4ed8;font-weight:600\">${t.cta} →</a></td></tr>`).join('');\n  return { json: {\n    to: u.email,\n    subject: t.subject(u.matches.length),\n    matchIds: u.matches.map((m) => m.id),\n    html: `<div dir=\"${u.locale === 'ar' ? 'rtl' : 'ltr'}\" style=\"font-family:Inter,Arial,sans-serif;max-width:560px;margin:auto;color:#0f172a\">\n      <h2 style=\"font-size:20px\">${t.hi} ${esc(u.firstName)},</h2><p>${t.intro}</p>\n      <table style=\"width:100%;border-collapse:collapse\">${rows}</table>\n      <p style=\"color:#475569;font-size:12px;margin-top:24px\">${t.foot}</p></div>`,\n  } };\n});"
+      },
+      "id": "03c4d10a-0cee-5247-8d3d-556705b0b801",
+      "name": "Build email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "CareerPilot AI <no-reply@example.com>",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "de9eea66-2dcf-5b06-bfed-a483570bcf1f",
+      "name": "Send email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ids = $('Build email').all().flatMap((i) => i.json.matchIds || []);\nreturn [{ json: { matchIds: ids } }];"
+      },
+      "id": "fb6a0159-50db-59f8-944d-210a0d958ebb",
+      "name": "Collect emailed ids",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CAREER_API_URL }}/automation/digests/ack",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      },
+      "id": "f9d58af6-ffae-5712-a8af-e4e0ea75769d",
+      "name": "Mark emailed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nreturn $input.all().filter((i) => i.json.channel === 'TELEGRAM' && i.json.telegramChatId).map(({ json: u }) => ({ json: {\n  chatId: u.telegramChatId,\n  matchIds: u.matches.map((m) => m.id),\n  text: `<b>CareerPilot</b> — ${u.matches.length} new matches\\n\\n` +\n    u.matches.map((m) => `<b>${m.score}</b> · ${esc(m.title)} — ${esc(m.company || m.city || '')}\\n${esc(m.link)}`).join('\\n\\n'),\n} }));"
+      },
+      "id": "32d3da92-2a18-599d-95f4-023b3c0fd5f7",
+      "name": "Build Telegram message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "c3bb9644-c061-5e75-b0ae-a34c7686569e",
+      "name": "Send Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ids = $('Build Telegram message').all().flatMap((i) => i.json.matchIds || []);\nreturn [{ json: { matchIds: ids } }];"
+      },
+      "id": "5c04bea4-acc2-57ad-b33c-cf054c9ffdec",
+      "name": "Collect telegram ids",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CAREER_API_URL }}/automation/digests/ack",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      },
+      "id": "cb35a3ba-b027-5f82-a235-1b32af7162dc",
+      "name": "Mark sent on Telegram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00": {
+      "main": [
+        [
+          {
+            "node": "Daily",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily": {
+      "main": [
+        [
+          {
+            "node": "Get digests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monday 08:00": {
+      "main": [
+        [
+          {
+            "node": "Weekly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly": {
+      "main": [
+        [
+          {
+            "node": "Get digests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get digests": {
+      "main": [
+        [
+          {
+            "node": "Build email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Telegram message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build email": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        [
+          {
+            "node": "Collect emailed ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect emailed ids": {
+      "main": [
+        [
+          {
+            "node": "Mark emailed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Telegram message": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram": {
+      "main": [
+        [
+          {
+            "node": "Collect telegram ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect telegram ids": {
+      "main": [
+        [
+          {
+            "node": "Mark sent on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

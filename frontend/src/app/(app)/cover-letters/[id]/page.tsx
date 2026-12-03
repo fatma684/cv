@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Bot, Download } from 'lucide-react';
-import { API_BASE, ApiError, apiFetch, getStoredToken } from '@/lib/api-client';
+import { ApiError, apiFetch, downloadFile } from '@/lib/api-client';
 import { useI18n } from '@/providers/i18n-provider';
 
 interface CoverLetterDetail {
@@ -57,21 +57,11 @@ export default function CoverLetterDetailPage() {
     }
   };
 
-  const handleExportPdf = async () => {
+  const handleExport = (ext: 'pdf' | 'docx') => {
     if (!letter) return;
-    const token = getStoredToken();
-    const res = await fetch(`${API_BASE}/cover-letters/${id}/export-pdf`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-      credentials: 'include',
-    });
-    if (!res.ok) return;
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${letter.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadFile(`/cover-letters/${id}/export-${ext}`, letter.title || 'cover-letter', ext).catch((e) =>
+      setError(e instanceof ApiError ? e.message : String(e)),
+    );
   };
 
   if (!letter) return <div className="text-sm text-slate-500">{t.common.loading}</div>;
@@ -79,20 +69,19 @@ export default function CoverLetterDetailPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold">{letter.title}</h1>
+        <h1 className="text-2xl sm:text-[32px]">{letter.title}</h1>
         <div className="flex gap-2">
           <Link
             href={`/assistant?targetType=COVER_LETTER&targetId=${id}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            className="btn-primary"
           >
             <Bot className="h-4 w-4" /> Corriger / Traduire avec IA
           </Link>
-          <button
-            type="button"
-            onClick={handleExportPdf}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-700"
-          >
-            <Download className="h-4 w-4" /> {t.common.exportPdf}
+          <button type="button" onClick={() => handleExport('pdf')} className="btn-secondary">
+            <Download className="h-4 w-4" aria-hidden /> {t.common.exportPdf}
+          </button>
+          <button type="button" onClick={() => handleExport('docx')} className="btn-secondary">
+            <Download className="h-4 w-4" aria-hidden /> {t.common.exportWord}
           </button>
         </div>
       </div>
@@ -102,33 +91,33 @@ export default function CoverLetterDetailPage() {
 
       <form
         onSubmit={handleSave}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+        className="space-y-4 card p-6"
       >
         <div className="grid gap-3 sm:grid-cols-2">
           <input
             type="text"
             value={letter.title}
             onChange={(e) => setLetter({ ...letter, title: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+            className="field"
           />
           <input
             type="text"
             placeholder="Entreprise"
             value={letter.recipientCompany || ''}
             onChange={(e) => setLetter({ ...letter, recipientCompany: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+            className="field"
           />
           <input
             type="text"
             placeholder="Poste"
             value={letter.recipientRole || ''}
             onChange={(e) => setLetter({ ...letter, recipientRole: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+            className="field"
           />
           <select
             value={letter.languageCode}
             onChange={(e) => setLetter({ ...letter, languageCode: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="field"
           >
             <option value="fr">Français</option>
             <option value="de">Deutsch</option>
@@ -140,11 +129,11 @@ export default function CoverLetterDetailPage() {
           rows={14}
           value={letter.content}
           onChange={(e) => setLetter({ ...letter, content: e.target.value })}
-          className="w-full rounded-xl border border-slate-300 bg-transparent p-4 text-sm leading-relaxed dark:border-slate-700"
+          className="field leading-relaxed"
         />
         <button
           type="submit"
-          className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+          className="btn-primary"
         >
           {t.common.save}
         </button>

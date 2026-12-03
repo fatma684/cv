@@ -1,6 +1,7 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AIActionType, AIAnalysisStatus, AITargetType } from '@prisma/client';
+import { BillingService } from '../billing/billing.service';
 import { AppLoggerService } from '../common/logger/app-logger.service';
 import { CvAnalyzerService } from '../cvs/cv-analyzer.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -9,7 +10,7 @@ import { AiService } from './ai.service';
 describe('AiService confirmation workflow', () => {
   let service: AiService;
   let prisma: {
-    subscription: { findUnique: jest.Mock; update: jest.Mock };
+    subscription: { findUnique: jest.Mock; update: jest.Mock; updateMany: jest.Mock };
     applicationFolder: { findFirst: jest.Mock };
     aIAnalysis: {
       create: jest.Mock;
@@ -26,6 +27,7 @@ describe('AiService confirmation workflow', () => {
       subscription: {
         findUnique: jest.fn().mockResolvedValue({ monthlyAiUsed: 0, monthlyAiQuota: 30 }),
         update: jest.fn().mockResolvedValue({}),
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       },
       applicationFolder: {
         findFirst: jest.fn().mockResolvedValue({
@@ -67,6 +69,7 @@ describe('AiService confirmation workflow', () => {
       prisma as unknown as PrismaService,
       new CvAnalyzerService(),
       new AppLoggerService(),
+      new BillingService(prisma as unknown as PrismaService, {} as never, config, new AppLoggerService()),
     );
   });
 
@@ -75,6 +78,10 @@ describe('AiService confirmation workflow', () => {
       monthlyAiUsed: 30,
       monthlyAiQuota: 30,
     });
+    prisma.subscription.updateMany
+      .mockResolvedValueOnce({ count: 0 }) // paid period not expired
+      .mockResolvedValueOnce({ count: 0 }) // monthly window not due for reset
+      .mockResolvedValueOnce({ count: 0 }); // conditional increment refused
     await expect(
       service.propose('user-1', {
         targetType: AITargetType.APPLICATION_FOLDER,

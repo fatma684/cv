@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: careerpilot_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci -d careerpilot_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/careerpilot_test?schema=public
+      TEST_DATABASE_URL: postgresql://ci:ci@localhost:5432/careerpilot_test?schema=public
+      JWT_SECRET: ci-only-jwt-secret-0123456789abcdef
+      JWT_REFRESH_SECRET: ci-only-refresh-secret-0123456789abcdef
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx tsc --noEmit -p tsconfig.json
+      - run: npx jest
+      - run: npm run test:e2e
+      - run: npm run build
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx next lint
+      - run: npm run build
+
+  workflows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: n8n workflow JSON is valid and every connection points to an existing node
+        run: |
+          python3 - <<'EOF'
+          import glob, json
+          for f in sorted(glob.glob('n8n/workflows/*.json')):
+              wf = json.load(open(f, encoding='utf-8'))
+              names = {n['name'] for n in wf['nodes']}
+              for src, outs in wf['connections'].items():
+                  assert src in names, f'{f}: unknown source node {src}'
+                  for branch in outs['main']:
+                      for link in branch:
+                          assert link['node'] in names, f"{f}: unknown target {link['node']}"
+              print('ok', f)
+          EOF

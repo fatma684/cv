@@ -1,3 +1,5 @@
+import { cvLabels } from '../common/documents/document-labels';
+import { rtlRuns } from '../common/documents/pdf-writer';
 import { CvPdfService } from './cv-pdf.service';
 
 describe('CvPdfService', () => {
@@ -39,5 +41,35 @@ describe('CvPdfService', () => {
     expect(Buffer.isBuffer(buf)).toBe(true);
     expect(buf.subarray(0, 5).toString('utf8')).toBe('%PDF-');
     expect(buf.length).toBeGreaterThan(500);
+  });
+
+  it('embeds the Arabic font and localized headings for Arabic CVs', async () => {
+    const buf = await new CvPdfService().generatePdf('سيرة', {
+      personalInfo: { fullName: 'أمينة بن صالح', email: 'a@example.com' },
+      summary: 'مهندسة برمجيات، خبرة 3 سنوات في Node.js',
+      experiences: [],
+      education: [],
+      skills: ['Docker', 'العمل الجماعي'],
+      languages: [],
+      certifications: [],
+    }, 'ar');
+    expect(buf.subarray(0, 5).toString('utf8')).toBe('%PDF-');
+    expect(buf.toString('latin1')).toContain('Amiri');
+  });
+});
+
+describe('rtlRuns', () => {
+  it('keeps Latin phrases together and isolates Arabic words and separators', () => {
+    expect(rtlRuns('خبرة 3 سنوات في AWS Cloud Practitioner')).toEqual(['خبرة', '3', 'سنوات', 'في', 'AWS Cloud Practitioner']);
+    expect(rtlRuns('2023-01 – حتى الآن')).toEqual(['2023-01', '–', 'حتى', 'الآن']);
+    expect(rtlRuns('Node.js  •  Docker')).toEqual(['Node.js', '•', 'Docker']);
+  });
+});
+
+describe('cvLabels', () => {
+  it('localizes headings and falls back to French', () => {
+    expect(cvLabels('de').experience).toBe('BERUFSERFAHRUNG');
+    expect(cvLabels('ar').skills).toBe('المهارات');
+    expect(cvLabels('xx').skills).toBe('COMPÉTENCES');
   });
 });

@@ -133,6 +133,32 @@ services:
     networks:
       - career_internal
 
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: career_n8n
+    restart: unless-stopped
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_PORT: 5678
+      WEBHOOK_URL: ${N8N_PUBLIC_URL:-http://localhost:5678/}
+      GENERIC_TIMEZONE: ${TZ:-Europe/Berlin}
+      TZ: ${TZ:-Europe/Berlin}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_SECURE_COOKIE: "false"
+      CAREER_API_URL: http://backend:4000/api
+      AUTOMATION_API_KEY: ${AUTOMATION_API_KEY}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:3000}
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/workflows:/workflows:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - career_internal
+
 networks:
   career_internal:
     name: career_internal
@@ -145,3 +171,5 @@ volumes:
     name: career_minio_data
   pgadmin_data:
     name: career_pgadmin_data
+  n8n_data:
+    name: career_n8n_data

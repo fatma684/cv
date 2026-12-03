@@ -1,56 +1,63 @@
 import { Injectable } from '@nestjs/common';
-import PDFDocument from 'pdfkit';
+import { AlignmentType, Document, Packer, Paragraph } from 'docx';
+import { isRtlLanguage } from '../common/documents/document-labels';
+import { PdfWriter, hasArabic } from '../common/documents/pdf-writer';
+import { textRuns } from '../cvs/cv-docx.service';
+
+export interface CoverLetterDocParams {
+  title: string;
+  senderName: string;
+  senderEmail: string;
+  recipientCompany?: string | null;
+  recipientRole?: string | null;
+  content: string;
+  languageCode?: string;
+}
+
+/** Ordered lines of a letter with their style; shared by the PDF and DOCX renderers. */
+function letterLines(p: CoverLetterDocParams) {
+  return [
+    { text: p.senderName, size: 12, bold: true, color: '#0f172a', after: 0, lineGap: 0 },
+    { text: p.senderEmail, size: 10, bold: false, color: '#475569', after: 1.2, lineGap: 0 },
+    { text: p.recipientCompany ?? '', size: 11, bold: true, color: '#0f172a', after: 0, lineGap: 0 },
+    { text: p.recipientRole ?? '', size: 10, bold: false, color: '#334155', after: 1, lineGap: 0 },
+    { text: p.title, size: 12, bold: true, color: '#1e293b', after: 0.8, lineGap: 0 },
+    { text: p.content, size: 11, bold: false, color: '#1e293b', after: 0, lineGap: 4 },
+  ].filter((l) => l.text);
+}
 
 @Injectable()
 export class CoverLetterPdfService {
-  generatePdf(params: {
-    title: string;
-    senderName: string;
-    senderEmail: string;
-    recipientCompany?: string | null;
-    recipientRole?: string | null;
-    content: string;
-  }): Promise<Buffer> {
-    return new Promise((resolve, reject) => {
-      const doc = new PDFDocument({ size: 'A4', margin: 56 });
-      const chunks: Buffer[] = [];
+  generatePdf(p: CoverLetterDocParams): Promise<Buffer> {
+    const lines = letterLines(p);
+    const pdf = new PdfWriter(isRtlLanguage(p.languageCode), lines.some((l) => hasArabic(l.text)), 56);
+    const done = pdf.toBuffer();
+    for (const l of lines) {
+      pdf.text(l.text, l);
+      pdf.moveDown(l.after);
+    }
+    pdf.end();
+    return done;
+  }
 
-      doc.on('data', (chunk: Buffer) => chunks.push(chunk));
-      doc.on('end', () => resolve(Buffer.concat(chunks)));
-      doc.on('error', reject);
-
-      doc.fontSize(12).font('Helvetica-Bold').fillColor('#0f172a').text(params.senderName);
-      if (params.senderEmail) {
-        doc.fontSize(10).font('Helvetica').fillColor('#475569').text(params.senderEmail);
-      }
-
-      doc.moveDown(1.2);
-      if (params.recipientCompany || params.recipientRole) {
-        doc
-          .fontSize(11)
-          .font('Helvetica-Bold')
-          .fillColor('#0f172a')
-          .text(params.recipientCompany || '');
-        if (params.recipientRole) {
-          doc.fontSize(10).font('Helvetica').fillColor('#334155').text(params.recipientRole);
-        }
-        doc.moveDown(1);
-      }
-
-      doc
-        .fontSize(12)
-        .font('Helvetica-Bold')
-        .fillColor('#1e293b')
-        .text(params.title);
-      doc.moveDown(0.8);
-
-      doc
-        .fontSize(11)
-        .font('Helvetica')
-        .fillColor('#1e293b')
-        .text(params.content, { lineGap: 4, align: 'left' });
-
-      doc.end();
+  generateDocx(p: CoverLetterDocParams): Promise<Buffer> {
+    const children = letterLines(p).map((l) => {
+      const rtl = isRtlLanguage(p.languageCode) || hasArabic(l.text);
+      return new Paragraph({
+        bidirectional: rtl,
+        alignment: rtl ? AlignmentType.RIGHT : AlignmentType.LEFT,
+        spacing: { after: Math.round(l.after * 240), line: l.lineGap ? 300 : undefined },
+        children: textRuns(l.text, rtl, { size: l.size * 2, bold: l.bold, color: l.color.slice(1).toUpperCase() }),
+      });
     });
+    const font = isRtlLanguage(p.languageCode) || hasArabic(p.content) ? 'Arial' : 'Calibri';
+    return Packer.toBuffer(
+      new Document({
+        creator: 'CareerPilot',
+        title: p.title,
+        styles: { default: { document: { run: { font } } } },
+        sections: [{ children }],
+      }),
+    );
   }
 }

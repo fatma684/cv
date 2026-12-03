@@ -86,3 +86,9 @@ export class AnalyzeCvDto {
   @MaxLength(8000)
   jobDescription?: string;
 }
+
+export class DuplicateCvDto {
+  @ApiProperty({ enum: ['fr', 'de', 'en', 'ar'] })
+  @IsIn(['fr', 'de', 'en', 'ar'])
+  languageCode!: string;
+}

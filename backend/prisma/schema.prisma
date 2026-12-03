@@ -14,6 +14,8 @@ datasource db {
 enum Role {
   USER
   ADMIN
+  EMPLOYER
+  UNIVERSITY
 }
 
 enum FolderStatus {
@@ -21,6 +23,9 @@ enum FolderStatus {
   IN_PROGRESS
   READY
   SUBMITTED
+  INTERVIEW
+  OFFER
+  REJECTED
   ARCHIVED
 }
 
@@ -57,7 +62,9 @@ enum AIAnalysisStatus {
 
 enum SubscriptionPlan {
   FREE
+  STUDENT
   PRO
+  AUTOPILOT
   ENTERPRISE
 }
 
@@ -90,6 +97,16 @@ model User {
   documents          Document[]
   aiAnalyses         AIAnalysis[]
   subscription       Subscription?
+  payments           Payment[]
+  jobPreference      JobPreference?
+  jobMatches         JobMatch[]
+  autopilot          AutopilotSettings?
+  autopilotItems     AutopilotItem[]
+  inboundEmails      InboundEmail[]
+  learningTasks      LearningTask[]
+  postings           EmployerPosting[]
+  sentInvitations    Invitation[]        @relation("InvitationEmployer")
+  invitations        Invitation[]        @relation("InvitationCandidate")
 
   @@index([email])
   @@index([role])
@@ -108,6 +125,14 @@ model Profile {
   bio             String?  @db.Text
   preferredLocale String   @default("fr")
   avatarObjectKey String?
+  /// Employer company or university name (role EMPLOYER / UNIVERSITY).
+  organization    String?
+  /// Code linking students to their university account (e.g. ISET-SFAX).
+  universityCode  String?
+  /// Student agreed to share placement data with their university.
+  shareWithSchool Boolean  @default(false)
+  /// Personal inbound address alias for forwarded recruiter emails.
+  inboxAlias      String?  @unique
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
@@ -228,6 +253,10 @@ model ApplicationFolder {
   status            FolderStatus @default(DRAFT)
   deadline          DateTime?
   notes             String?      @db.Text
+  /// Set only with proof (receipt, confirmation email, sent-mail reference).
+  submittedAt       DateTime?
+  proof             String?
+  interviewAt       DateTime?
   createdAt         DateTime     @default(now())
   updatedAt         DateTime     @updatedAt
 
@@ -330,6 +359,8 @@ model Subscription {
   status         SubscriptionStatus @default(ACTIVE)
   monthlyAiQuota Int                @default(30)
   monthlyAiUsed  Int                @default(0)
+  quotaResetAt   DateTime?
+  /// End of the paid period (one-time payments, no auto-renewal). Past it, the plan falls back to FREE.
   renewsAt       DateTime?
   createdAt      DateTime           @default(now())
   updatedAt      DateTime           @updatedAt
@@ -337,4 +368,303 @@ model Subscription {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+enum BillingPeriod {
+  MONTHLY
+  YEARLY
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+/// One checkout attempt. Access is granted only after the provider confirms it (never from the redirect alone).
+model Payment {
+  id          String           @id @default(uuid())
+  userId      String
+  provider    String
+  providerRef String?          @unique
+  plan        SubscriptionPlan
+  period      BillingPeriod
+  amount      Int /// smallest currency unit (millimes for TND)
+  currency    String
+  status      PaymentStatus    @default(PENDING)
+  createdAt   DateTime         @default(now())
+  completedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// =============================================================================
+// Job matching (fed by n8n automation workflows)
+// =============================================================================
+
+enum OpportunityType {
+  JOB
+  AUSBILDUNG
+  INTERNSHIP
+}
+
+enum JobMatchStatus {
+  NEW
+  SAVED
+  APPLIED
+  DISMISSED
+}
+
+enum AlertChannel {
+  EMAIL
+  TELEGRAM
+  NONE
+}
+
+enum AlertFrequency {
+  DAILY
+  WEEKLY
+}
+
+model JobPreference {
+  id                 String            @id @default(uuid())
+  userId             String            @unique
+  opportunityTypes   OpportunityType[]
+  countryCode        String            @default("DE")
+  cities             String[]
+  professionalField  String
+  keywords           String[]
+  remoteOk           Boolean           @default(false)
+  minScore           Int               @default(60)
+  cvId               String?
+  alertChannel       AlertChannel      @default(EMAIL)
+  alertFrequency     AlertFrequency    @default(DAILY)
+  telegramChatId     String?
+  aiConsent          Boolean           @default(false)
+  /// Anonymised profile visible to employers searching candidates.
+  visibleToEmployers Boolean           @default(false)
+  consentAt          DateTime?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([countryCode])
+}
+
+model JobOffer {
+  id          String          @id @default(uuid())
+  source      String
+  externalId  String
+  title       String
+  company     String?
+  city        String?
+  countryCode String
+  type        OpportunityType
+  url         String
+  description String?         @db.Text
+  startDate   DateTime?
+  deadline    DateTime?
+  postedAt    DateTime?
+  fetchedAt   DateTime        @default(now())
+  remote      Boolean         @default(false)
+  /// Set when the posting disappears from its source; matching ignores closed offers.
+  closedAt    DateTime?
+
+  matches JobMatch[]
+  posting EmployerPosting?
+
+  @@unique([source, externalId])
+  @@index([countryCode, type])
+  @@index([fetchedAt])
+  @@index([remote])
+}
+
+enum AtsProvider {
+  GREENHOUSE
+  LEVER
+  ASHBY
+}
+
+/// A company career page watched through its public ATS job-board API.
+model CompanyBoard {
+  id         String      @id @default(uuid())
+  provider   AtsProvider
+  slug       String
+  name       String
+  active     Boolean     @default(true)
+  lastScanAt DateTime?
+  lastStatus String?
+  lastCount  Int?
+  createdAt  DateTime    @default(now())
+
+  @@unique([provider, slug])
+}
+
+model JobMatch {
+  id                  String         @id @default(uuid())
+  userId              String
+  jobOfferId          String
+  cvId                String?
+  score               Int
+  reasons             Json
+  missingSkills       Json
+  missingDocuments    Json
+  tips                Json
+  /// Points per criterion: { field: {got,max}, skills, type, location, language }.
+  breakdown           Json?
+  status              JobMatchStatus @default(NEW)
+  applicationFolderId String?
+  notifiedAt          DateTime?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobOffer JobOffer @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobOfferId])
+  @@index([userId, status])
+  @@index([score])
+}
+
+model AutomationRun {
+  id        String   @id @default(uuid())
+  workflow  String
+  status    String
+  message   String?  @db.Text
+  stats     Json?
+  createdAt DateTime @default(now())
+
+  @@index([workflow, createdAt])
+}
+
+// =============================================================================
+// Career OS: Autopilot, inbox, learning, employers, universities, audit
+// =============================================================================
+
+enum AutopilotMode {
+  SUGGEST
+  PREPARE
+  AUTO_PREPARE
+}
+
+enum AutopilotItemStatus {
+  WAITING
+  STOPPED
+  APPROVED
+  SKIPPED
+}
+
+/// User rules for preparing applications. Nothing is ever sent by the system itself.
+model AutopilotSettings {
+  id             String        @id @default(uuid())
+  userId         String        @unique
+  active         Boolean       @default(false)
+  mode           AutopilotMode @default(PREPARE)
+  minScore       Int           @default(80)
+  maxPerDay      Int           @default(5)
+  neverCompanies String[]
+  updatedAt      DateTime      @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AutopilotItem {
+  id        String              @id @default(uuid())
+  userId    String
+  matchId   String              @unique
+  status    AutopilotItemStatus @default(WAITING)
+  /// Why it stopped (missing papers, deadline passed...).
+  reason    String?
+  folderId  String?
+  createdAt DateTime            @default(now())
+  decidedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
+
+enum EmailKind {
+  INTERVIEW
+  DOCUMENTS
+  RECEIVED
+  REJECTION
+  OTHER
+}
+
+model InboundEmail {
+  id         String    @id @default(uuid())
+  userId     String
+  fromAddr   String
+  subject    String
+  body       String    @db.Text
+  kind       EmailKind
+  folderId   String?
+  handled    Boolean   @default(false)
+  receivedAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, receivedAt])
+}
+
+model LearningTask {
+  id        String   @id @default(uuid())
+  userId    String
+  skill     String
+  title     String
+  detail    String
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, skill, title])
+}
+
+/// A posting published by an employer account; it lives as a JobOffer (source "direct") so matching covers it.
+model EmployerPosting {
+  id         String   @id @default(uuid())
+  ownerId    String
+  jobOfferId String   @unique
+  createdAt  DateTime @default(now())
+
+  owner    User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  jobOffer JobOffer @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+model Invitation {
+  id          String           @id @default(uuid())
+  employerId  String
+  candidateId String
+  jobOfferId  String
+  status      InvitationStatus @default(PENDING)
+  createdAt   DateTime         @default(now())
+  answeredAt  DateTime?
+
+  employer  User @relation("InvitationEmployer", fields: [employerId], references: [id], onDelete: Cascade)
+  candidate User @relation("InvitationCandidate", fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([employerId, candidateId, jobOfferId])
+  @@index([candidateId, status])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actorId   String?
+  action    String
+  target    String?
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }

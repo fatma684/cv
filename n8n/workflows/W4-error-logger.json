@@ -1,0 +1,87 @@
+{
+  "id": "careerpilotW4err",
+  "name": "CareerPilot · W4 Error logger",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d984c6dd-2ac5-5050-bfae-51c8ca1668ee",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const e = $input.first().json;\nreturn [{ json: {\n  workflow: e.workflow?.name || 'unknown',\n  status: 'FAILED',\n  message: `${e.execution?.lastNodeExecuted || ''}: ${e.execution?.error?.message || 'Unknown error'}`.slice(0, 4000),\n  stats: { executionId: String(e.execution?.id ?? '') },\n} }];"
+      },
+      "id": "65494ee4-b4fc-59ec-9775-d620c23cd350",
+      "name": "Build failure log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CAREER_API_URL }}/automation/runs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      },
+      "id": "c6be4266-b18c-5f86-a263-12c8ab45072e",
+      "name": "Log failure",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Build failure log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build failure log": {
+      "main": [
+        [
+          {
+            "node": "Log failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,6 +1,10 @@
 'use client';
 
+import { PageHeader } from '@/components/layout/page-header';
 import React, { useEffect, useState } from 'react';
+import { AccountSection } from '@/components/account/account-section';
+import { SharingSection } from '@/components/account/sharing-section';
+import { PreferencesSection } from '@/components/jobs/preferences-section';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { useAuth } from '@/providers/auth-provider';
 import { useI18n } from '@/providers/i18n-provider';
@@ -57,11 +61,11 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-2xl font-bold">{t.nav.profile}</h1>
+      <PageHeader title={t.nav.profile} />
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+        className="space-y-4 card p-6"
       >
         {saved && (
           <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
@@ -74,76 +78,76 @@ export default function ProfilePage() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-sm font-medium">{t.auth.firstName}</label>
+            <label className="label">{t.auth.firstName}</label>
             <input
               type="text"
               required
               value={form.firstName}
               onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">{t.auth.lastName}</label>
+            <label className="label">{t.auth.lastName}</label>
             <input
               type="text"
               required
               value={form.lastName}
               onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">Téléphone</label>
+            <label className="label">Téléphone</label>
             <input
               type="text"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">Nationalité</label>
+            <label className="label">Nationalité</label>
             <input
               type="text"
               value={form.nationality}
               onChange={(e) => setForm({ ...form, nationality: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">Pays actuel</label>
+            <label className="label">Pays actuel</label>
             <input
               type="text"
               value={form.currentCountry}
               onChange={(e) => setForm({ ...form, currentCountry: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">Pays ciblé</label>
+            <label className="label">Pays ciblé</label>
             <input
               type="text"
               value={form.targetCountry}
               onChange={(e) => setForm({ ...form, targetCountry: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">Domaine ciblé</label>
+            <label className="label">Domaine ciblé</label>
             <input
               type="text"
               value={form.targetField}
               onChange={(e) => setForm({ ...form, targetField: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+              className="field"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">Langue préférée</label>
+            <label className="label">Langue préférée</label>
             <select
               value={form.preferredLocale}
               onChange={(e) => setForm({ ...form, preferredLocale: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+              className="field"
             >
               <option value="fr">Français</option>
               <option value="de">Deutsch</option>
@@ -154,22 +158,28 @@ export default function ProfilePage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium">Bio / Objectif professionnel</label>
+          <label className="label">Bio / Objectif professionnel</label>
           <textarea
             rows={4}
             value={form.bio}
             onChange={(e) => setForm({ ...form, bio: e.target.value })}
-            className="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+            className="field"
           />
         </div>
 
         <button
           type="submit"
-          className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+          className="btn-primary"
         >
           {t.common.save}
         </button>
       </form>
+
+      <PreferencesSection />
+
+      {user?.role === 'USER' && <SharingSection />}
+
+      <AccountSection />
     </div>
   );
 }

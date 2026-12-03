@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Sparkles } from 'lucide-react';
 import { ApiError } from '@/lib/api-client';
 import { useAuth } from '@/providers/auth-provider';
 import { useI18n } from '@/providers/i18n-provider';
@@ -32,16 +31,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <Link
-          href="/"
-          className="mb-6 inline-flex items-center gap-2 font-bold text-brand-600"
-        >
-          <Sparkles className="h-5 w-5" />
-          <span>{t.appName}</span>
-        </Link>
-        <h1 className="text-2xl font-bold">{t.nav.login}</h1>
+    <div className="w-full">
+        <h1 className="text-[38px] leading-tight">{t.nav.login}</h1>
+        <nav aria-label="Account" className="mt-5 flex rounded-xl bg-[#EAE8E0] p-1 dark:bg-slate-800">
+          <Link href="/login" aria-current="page" className="flex min-h-[42px] flex-1 items-center justify-center rounded-[9px] font-semibold bg-white shadow-[0_1px_3px_rgba(14,23,38,.15)] dark:bg-slate-700">{t.nav.login}</Link>
+          <Link href="/register" className="flex min-h-[42px] flex-1 items-center justify-center rounded-[9px] font-semibold">{t.nav.register}</Link>
+        </nav>
 
         {error && (
           <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
@@ -51,23 +46,23 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium">{t.auth.email}</label>
+            <label className="label">{t.auth.email}</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 dark:border-slate-700"
+              className="field min-h-[46px] rounded-xl"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">{t.auth.password}</label>
+            <label className="label">{t.auth.password}</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 dark:border-slate-700"
+              className="field min-h-[46px] rounded-xl"
             />
           </div>
           <div className="text-right">
@@ -81,7 +76,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+            className="min-h-[50px] w-full rounded-xl bg-ink text-base font-semibold text-white hover:bg-slate-800 disabled:opacity-50 dark:bg-brand-600 dark:hover:bg-brand-700"
           >
             {submitting ? t.common.loading : t.auth.signIn}
           </button>
@@ -93,7 +88,6 @@ export default function LoginPage() {
             {t.auth.signUp}
           </Link>
         </p>
-      </div>
     </div>
   );
 }

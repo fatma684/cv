@@ -1,0 +1,252 @@
+{
+  "id": "careerpilotW1job",
+  "name": "CareerPilot · W1 Fetch jobs & match",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */6 * * *"
+            }
+          ]
+        }
+      },
+      "id": "819693e6-5461-5d1a-b0ca-b97452b5454b",
+      "name": "Every 6 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.CAREER_API_URL }}/automation/search-profiles",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3a3dd802-7c96-5f6a-ab2c-17a2c050244f",
+      "name": "Get search profiles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Bundesagentur für Arbeit — official public job search API (Germany only).\n// Docs: https://jobsuche.api.bund.dev  — the X-API-Key below is the public client id.\nconst BA = 'https://rest.arbeitsagentur.de/jobboerse/jobsuche-service';\nconst headers = { 'X-API-Key': 'jobboerse-jobsuche' };\nconst ANGEBOTSART = { JOB: 1, AUSBILDUNG: 4, INTERNSHIP: 34 };\nconst PER_SEARCH = 25;\nconst b64 = (s) => (typeof btoa === 'function' ? btoa(s) : Buffer.from(s).toString('base64'));\n\nconst profiles = $input.all().map((i) => i.json).filter((p) => p && p.countryCode === 'DE');\nconst offers = new Map();\nconst errors = [];\n\nfor (const p of profiles) {\n  try {\n    // Search: /pc/v6/jobs (verified 2026-12). Details: /pc/v4/jobdetails/{base64(referenznummer)}.\n    const res = await this.helpers.httpRequest({\n      method: 'GET', url: `${BA}/pc/v6/jobs`, headers, json: true,\n      qs: { was: p.keyword, wo: p.city || undefined, umkreis: p.city ? 50 : undefined,\n            angebotsart: ANGEBOTSART[p.type], size: PER_SEARCH, page: 1, veroeffentlichtseit: 14 },\n    });\n    for (const s of res.ergebnisliste || []) {\n      const ref = s.referenznummer;\n      if (!ref || offers.has(ref)) continue;\n      let description = '';\n      try {\n        const d = await this.helpers.httpRequest({ method: 'GET', url: `${BA}/pc/v4/jobdetails/${b64(ref)}`, headers, json: true });\n        description = d.stellenangebotsBeschreibung || d.stellenbeschreibung || '';\n      } catch (e) { /* details are optional */ }\n      const place = (s.stellenlokationen || [])[0]?.adresse || {};\n      const day = (v) => (v ? new Date(v).toISOString() : undefined);\n      offers.set(ref, {\n        externalId: ref,\n        title: s.stellenangebotsTitel || s.hauptberuf || 'Offer',\n        company: s.firma || undefined,\n        city: place.ort || undefined,\n        countryCode: 'DE',\n        type: p.type,\n        url: s.externeURL || `https://www.arbeitsagentur.de/jobsuche/jobdetail/${encodeURIComponent(ref)}`,\n        description: description.slice(0, 20000) || [s.hauptberuf, s.stellenangebotsTitel].filter(Boolean).join(' — '),\n        startDate: day(s.eintrittszeitraum?.von),\n        postedAt: day(s.datumErsteVeroeffentlichung),\n      });\n    }\n  } catch (e) {\n    errors.push(`${p.keyword}/${p.type}: ${e.message}`);\n  }\n}\n\n// The API accepts max 500 offers per call.\nconst all = [...offers.values()];\nconst batches = [];\nfor (let i = 0; i < all.length; i += 500) batches.push(all.slice(i, i + 500));\nif (batches.length === 0) batches.push([]);\nreturn batches.map((b) => ({ json: { source: 'bundesagentur', offers: b, searches: profiles.length, errors } }));"
+      },
+      "id": "8f0d7b14-c0af-5a16-9c56-05e6a1b39d30",
+      "name": "Fetch Bundesagentur offers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CAREER_API_URL }}/automation/offers",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { source: $json.source, offers: $json.offers } }}"
+      },
+      "id": "5be473b5-1d3b-5288-866e-847fff24f9fe",
+      "name": "Save offers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { saved: $input.all().reduce((n, i) => n + (i.json.upserted || 0), 0) } }];"
+      },
+      "id": "cb0d2da8-f6d0-56af-acb8-0aa22f7ea577",
+      "name": "Wait for all batches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CAREER_API_URL }}/automation/match-run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7a15956e-e6de-50de-8b1c-a443addd0618",
+      "name": "Run matching",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fetched = $('Fetch Bundesagentur offers').all();\nconst errors = fetched[0]?.json.errors ?? [];\nconst m = $input.first().json;\nreturn [{ json: {\n  workflow: 'W1 Fetch jobs & match',\n  status: errors.length ? 'PARTIAL' : 'OK',\n  message: errors.slice(0, 5).join(' | ') || undefined,\n  stats: { searches: fetched[0]?.json.searches ?? 0, offers: fetched.reduce((n, i) => n + i.json.offers.length, 0), ...m },\n} }];"
+      },
+      "id": "121572ca-e633-5009-af50-4f9b029a9d4c",
+      "name": "Build run log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CAREER_API_URL }}/automation/runs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-automation-key",
+              "value": "={{ $env.AUTOMATION_API_KEY }}"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      },
+      "id": "cd8cf31a-ff8c-5bd3-84bb-d4b5cc0b4b8d",
+      "name": "Log run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every 6 hours": {
+      "main": [
+        [
+          {
+            "node": "Get search profiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get search profiles": {
+      "main": [
+        [
+          {
+            "node": "Fetch Bundesagentur offers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Bundesagentur offers": {
+      "main": [
+        [
+          {
+            "node": "Save offers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save offers": {
+      "main": [
+        [
+          {
+            "node": "Wait for all batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for all batches": {
+      "main": [
+        [
+          {
+            "node": "Run matching",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run matching": {
+      "main": [
+        [
+          {
+            "node": "Build run log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build run log": {
+      "main": [
+        [
+          {
+            "node": "Log run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

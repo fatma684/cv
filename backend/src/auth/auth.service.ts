@@ -8,6 +8,7 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { Role, SubscriptionPlan } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
+import { PLANS, nextQuotaReset } from '../billing/plans';
 import { createHash, randomBytes } from 'crypto';
 import { AppLoggerService } from '../common/logger/app-logger.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -78,23 +79,32 @@ export class AuthService {
     }
 
     const passwordHash = await bcrypt.hash(dto.password, 12);
+    const role = dto.accountType === 'employer' ? Role.EMPLOYER : dto.accountType === 'university' ? Role.UNIVERSITY : Role.USER;
+    if (role !== Role.USER && !dto.organization?.trim()) {
+      throw new BadRequestException('Give the company or university name');
+    }
+    const organization = role !== Role.USER ? dto.organization!.trim() : undefined;
 
     const user = await this.prisma.user.create({
       data: {
         email,
         passwordHash,
-        role: Role.USER,
+        role,
         profile: {
           create: {
             firstName: dto.firstName.trim(),
             lastName: dto.lastName.trim(),
             preferredLocale: dto.preferredLocale || 'fr',
+            organization,
+            // Students give this code to link their account to the university.
+            universityCode: role === Role.UNIVERSITY ? organization!.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) : undefined,
           },
         },
         subscription: {
           create: {
             plan: SubscriptionPlan.FREE,
-            monthlyAiQuota: 30,
+            monthlyAiQuota: PLANS.FREE.monthlyAiQuota,
+            quotaResetAt: nextQuotaReset(new Date()),
           },
         },
       },
